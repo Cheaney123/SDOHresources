@@ -90,8 +90,8 @@ h3.sub{font-size:16px;font-weight:600;margin:16px 0 2px;color:var(--teal)}
     <div class="row"><span class="lb">Visit Type</span><div class="chips" data-one="modal" data-opts="Phone|Video"></div></div>
     <div class="row" id="vmRow" hidden><span class="lb">Outreach Attempt</span><div class="chips" data-one="vm" data-opts="Voicemail left with callback number|No voicemail (box full or not set up)|MHO message sent"></div></div>
     <div class="row"><label for="interp">Interpreter</label><select id="interp"><option value="">Not Used</option><option>Spanish</option><option>Cantonese</option><option>Mandarin</option><option>Vietnamese</option><option>Tagalog</option><option>Russian</option><option>Punjabi</option><option>Other Language</option></select></div>
-    <div class="row"><span class="lb">Reason for Encounter</span><div class="chips" data-many="reason" data-opts="Positive SDOH Screen|Medication Affordability|Transportation Barrier|Food Insecurity|Housing Concern|Utility Costs|Caregiver Gap or Strain|Social Isolation|Mood Screen Outlier|Low Engagement / Access Barrier|Benefits or Insurance Question"></div></div>
-    <div class="row"><span class="lb">Patient-Identified Priorities</span><div class="chips" data-many="prio" data-opts="Getting to appointments|Affording medications|Having enough food|Paying bills or utilities|Help for my caregiver|Feeling less alone|Managing stress or mood|Staying safely at home|Using MHO or the app|Understanding my benefits"></div></div>
+    <div class="row"><span class="lb">Reason for Encounter</span><div class="chips" data-many="reason" data-opts="Positive SDOH Screen|Medication Affordability|Transportation Barrier|Food Insecurity|Housing Concern|Utility Costs|Low Engagement / Access Barrier|Benefits or Insurance Question"></div></div>
+    <div class="row"><span class="lb">Patient-Identified Priorities</span><div class="chips" data-many="prio" data-opts="Getting to appointments|Affording medications|Having enough food|Paying bills or utilities|Staying safely at home|Using MHO or the app|Understanding my benefits"></div></div>
   </section>
 
   <section class="step" id="s-assess">
@@ -99,7 +99,7 @@ h3.sub{font-size:16px;font-weight:600;margin:16px 0 2px;color:var(--teal)}
     <p class="hint">Match depth to the referral reason. Only what you tick goes in the note. Findings with a resource need fill step 3 automatically.</p>
     <div class="heard"><h3 class="sub">What You're Hearing</h3>
     <p class="hint">Click what they tell you. It fills in the findings below, the matching resources and the note.</p>
-    <div class="chips" data-many="said" data-opts="Hard to pay for food|Can't get to the store or cook|Hard to afford medications|Behind on utility bills|No ride to appointments|Can't get to cardiac rehab|Caregiver is worn out|No one to help at home|Feeling lonely|Feeling down or stressed|Worried about housing|Trouble with MHO or the app|No working phone or internet|Questions about insurance or benefits"></div></div>
+    <div class="chips" data-many="said" data-opts="Hard to pay for food|Can't get to the store or cook|Hard to afford medications|Behind on utility bills|No ride to appointments|Can't get to cardiac rehab|Worried about housing|Trouble with MHO or the app|No working phone or internet|Questions about insurance or benefits"></div></div>
     <h3 class="sub">Resource Assessment</h3>
     <div class="row"><span class="lb">Financial / Insurance</span><div class="chips" data-many="fin" data-opts="No concerns reported|Medication cost burden|Difficulty paying utilities|Food cost burden|Insurance or benefit questions|May qualify for Extra Help / Medicare Savings"></div></div>
     <div class="row"><span class="lb">Living Situation</span><div class="chips" data-one="live" data-opts="Lives alone|Lives with spouse or partner|Lives with family|Assisted living or facility"></div></div>
@@ -107,25 +107,8 @@ h3.sub{font-size:16px;font-weight:600;margin:16px 0 2px;color:var(--teal)}
     <div class="row"><span class="lb">Transportation</span><div class="chips" data-many="trans" data-opts="Independent|Relies on family or friends|Needs rides to medical appointments|Needs rides to cardiac rehab|Missed appointments due to transportation"></div></div>
     <div class="row"><span class="lb">Food</span><div class="chips" data-many="food" data-opts="No concerns reported|Food insecurity|Unable to shop or cook|Needs home-delivered meals|Low-sodium diet support"></div></div>
     <div class="row"><span class="lb">Digital / Communication</span><div class="chips" data-many="dig" data-opts="No concerns reported|Limited phone or internet|Needs help with MHO or app|Hearing or vision barrier|Low health literacy"></div></div>
-    <h3 class="sub">Caregiver Assessment</h3>
-    <p class="hint">Not written into the note. Used to find caregiver resources.</p>
-    <div class="row"><span class="lb">Caregiver Identified</span><div class="chips" data-one="cg" data-opts="Yes|No"></div></div>
-    <div class="row"><span class="lb">Caregiver Strain</span><div class="chips" data-one="strain" data-opts="None reported|Mild|Moderate|High"></div></div>
-    <div class="row"><span class="lb">Emergency Contact</span><div class="chips" data-one="ec" data-opts="On file|Not on file|Updated in Epic"></div></div>
-    <div class="row"><span class="lb">Consent to Contact Caregiver</span><div class="chips" data-one="consentcg" data-opts="Yes|No|Not applicable"></div></div>
-    <h3 class="sub">Behavioral Health Pathway Review</h3>
-    <p class="hint">Not written into the note. Used for the safety prompt and BH resources; any safety steps you take are still documented.</p>
-    <div class="row"><span class="lb">BH Provider</span><div class="chips" data-one="bhp" data-opts="Has BH provider|No BH provider|Requests counseling referral"></div></div>
-    <div class="row"><span class="lb">Supports</span><div class="chips" data-many="sup" data-opts="Family|Friends|Faith community|Support group|None identified"></div></div>
-    <div class="row"><span class="lb">Isolation</span><div class="chips" data-one="iso" data-opts="Denies isolation|Reports loneliness or isolation"></div></div>
-    <div class="row"><span class="lb">Suicidal Ideation</span><div class="chips" data-one="si" data-opts="Denied|Endorsed|Not assessed"></div></div>
-    <div class="row"><label for="phq">PHQ-9 / GAD-7</label><div class="chips"><input type="number" id="phq" min="0" max="27" placeholder="PHQ-9" aria-label="PHQ-9 score" style="max-width:8em"><input type="number" id="gad" min="0" max="21" placeholder="GAD-7" aria-label="GAD-7 score" style="max-width:8em"></div></div>
-    <div class="row"><span class="lb">Presentation</span><div class="chips" data-many="pres" data-opts="Engaged and receptive|Ambivalent about resources|Declined assistance|Alert and oriented|Speech clear and coherent|Anxious or worried|Tearful or distressed|Needed slower pace or repetition"></div></div>
-    <div class="row"><span class="lb">AI-CBT (MHO)</span><div class="chips" data-one="cbt" data-opts="Enrolled and engaged|Enrolled, not engaged|Not enrolled|Not applicable"></div></div>
-    <div class="alert" id="esc" hidden role="alert">
-      <b>Escalation Pathway</b>: AI-CBT is not sole management for PHQ-9 ≥ 20 or positive SI. Stay on the line. Imminent risk: 911. Otherwise 988, and notify the MD the same day.
-      <div class="chips" data-many="escact" data-opts="Stayed on line with patient|Connected to 988|Called 911|MD notified same day|Clinical BH evaluation requested" style="margin-top:10px"></div>
-    </div>
+    <h3 class="sub">Presentation</h3>
+    <div class="row"><span class="lb">Presentation</span><div class="chips" data-many="pres" data-opts="Engaged and receptive|Ambivalent about resources|Declined assistance|Alert and oriented|Speech clear and coherent|Needed slower pace or repetition"></div></div>
   </section>
 
   <section class="step" id="s-res">
@@ -140,7 +123,7 @@ h3.sub{font-size:16px;font-weight:600;margin:16px 0 2px;color:var(--teal)}
 
   <section class="step" id="s-wrap">
     <h2>4. Wrap-Up</h2>
-    <div class="row"><span class="lb">Interventions Used</span><div class="chips" data-many="tech" data-opts="Supportive counseling|Motivational interviewing|Problem-solving|Psychoeducation on heart health and SDOH|Benefits screening|Caregiver education and support|Safety assessment|Care coordination"></div></div>
+    <div class="row"><span class="lb">Interventions Used</span><div class="chips" data-many="tech" data-opts="Supportive counseling|Motivational interviewing|Problem-solving|Psychoeducation on heart health and SDOH|Benefits screening|Care coordination"></div></div>
     <div class="row"><span class="lb">Consent</span><label class="check"><input type="checkbox" id="consent"> Verbal consent to referrals and information sharing</label></div>
     <div class="row"><span class="lb">Teach-Back</span><label class="check"><input type="checkbox" id="tb"> Teach-back completed; understanding verbalized</label></div>
     <div class="row"><label for="narr">Add to Assessment</label><textarea id="narr" placeholder="Optional clinical impression. No identifiers."></textarea></div>
@@ -230,10 +213,6 @@ const SAID = {
   'Behind on utility bills': {fin:['Difficulty paying utilities'], prio:['Paying bills or utilities'], reason:['Utility Costs']},
   'No ride to appointments': {trans:['Needs rides to medical appointments'], prio:['Getting to appointments'], reason:['Transportation Barrier']},
   "Can't get to cardiac rehab": {trans:['Needs rides to cardiac rehab'], prio:['Getting to appointments'], reason:['Transportation Barrier']},
-  'Caregiver is worn out': {one:{cg:'Yes', strain:'High'}, prio:['Help for my caregiver'], reason:['Caregiver Gap or Strain']},
-  'No one to help at home': {one:{cg:'No'}, prio:['Staying safely at home'], reason:['Caregiver Gap or Strain']},
-  'Feeling lonely': {one:{iso:'Reports loneliness or isolation'}, prio:['Feeling less alone'], reason:['Social Isolation']},
-  'Feeling down or stressed': {prio:['Managing stress or mood']},
   'Worried about housing': {one:{house:'At risk of losing housing'}, prio:['Staying safely at home'], reason:['Housing Concern']},
   'Trouble with MHO or the app': {dig:['Needs help with MHO or app'], prio:['Using MHO or the app'], reason:['Low Engagement / Access Barrier']},
   'No working phone or internet': {dig:['Limited phone or internet'], prio:['Using MHO or the app'], reason:['Low Engagement / Access Barrier']},
@@ -405,19 +384,6 @@ function strengths() {
   if (many('pres').includes('Engaged and receptive')) s.push('openness to support');
   return s;
 }
-function bhSentences() {
-  const b = [];
-  if (sel('si') === 'Denied') b.push(pick('si', ['Patient denies SI.', 'Patient denied SI when screened.', 'SI screened and denied.']));
-  if (sel('si') === 'Endorsed') b.push('Patient endorses SI; escalation pathway followed (see Intervention).');
-  if (sel('si') === 'Not assessed') b.push('SI not assessed this encounter.');
-  const p = $('#phq').value, g = $('#gad').value;
-  if (p !== '') b.push(`PHQ-9 of ${p}, consistent with ${PHQ_SEV(+p)} depressive symptoms.`);
-  if (g !== '') b.push(`GAD-7 of ${g}, consistent with ${GAD_SEV(+g)} anxiety symptoms.`);
-  if (sel('bhp')) b.push({'Has BH provider':'Patient is established with a BH provider.', 'No BH provider':'No current BH provider.', 'Requests counseling referral':'Patient requests a counseling referral.'}[sel('bhp')]);
-  if (sel('iso') === 'Denies isolation') b.push('Denies feeling isolated.');
-  if (sel('cbt')) b.push(`AI-CBT (MHO): ${lower(sel('cbt'))}.`);
-  return b;
-}
 function presentation() {
   const pr = many('pres').filter(x => !/Engaged and receptive|Ambivalent|Declined assistance/.test(x)).map(lower);
   return pr.length ? fill(pick('pres', ['{W} presented as {x} by phone.', 'Over the phone, {w} was {x}.', '{W} was {x} throughout the call.']), {W: Who(), w: who(), x: list(pr)}) : '';
@@ -519,8 +485,6 @@ function render() {
     const k = b.dataset.k, v = b.dataset.v;
     b.setAttribute('aria-pressed', b.dataset.t === 'one' ? sel(k) === v : many(k).includes(v));
   }
-  const phq = +$('#phq').value;
-  $('#esc').hidden = !(sel('si') === 'Endorsed' || ($('#phq').value !== '' && phq >= 20));
   drawNeeds(); drawList();
   $('#vmRow').hidden = sel('who') !== 'Unable to Reach';
   phiCheck();
@@ -543,7 +507,7 @@ $('#copy').addEventListener('click', () => copyText($('#out').textContent, S.tab
 $('#reword').addEventListener('click', () => { S.seed = String(Math.random()); render(); $('#copied').textContent = 'Reworded'; });
 $('#tabNote').addEventListener('click', () => { S.tab = 'note'; render(); });
 $('#tabMsg').addEventListener('click', () => { S.tab = 'msg'; render(); });
-['#county', '#interp', '#consent', '#tb', '#phq', '#gad', '#other', '#narr'].forEach(s => $(s).addEventListener('input', render));
+['#county', '#interp', '#consent', '#tb', '#other', '#narr'].forEach(s => $(s).addEventListener('input', render));
 
 // timer
 let tick;
@@ -560,7 +524,7 @@ $('#reset').addEventListener('click', () => {
   if (Date.now() - armed > 4000) { armed = Date.now(); $('#reset').textContent = 'Tap Again to Clear'; setTimeout(() => $('#reset').textContent = 'New Call', 4000); return; }
   const c = $('#county').value;
   S = fresh(); clearInterval(tick);
-  ['#interp', '#phq', '#gad', '#narr', '#other'].forEach(s => $(s).value = '');
+  ['#interp', '#narr', '#other'].forEach(s => $(s).value = '');
   ['#consent', '#tb'].forEach(s => $(s).checked = false);
   $('#county').value = c; $('#tStart').textContent = 'Start Call'; $('#tStart').classList.remove('on');
   $('#reset').textContent = 'New Call'; armed = 0; showTime(); render(); scrollTo(0, 0);
