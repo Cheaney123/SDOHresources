@@ -6,3 +6,4 @@ test-results/
 *.log
 link-report.md
 link-report.json
+navigator/dist/
