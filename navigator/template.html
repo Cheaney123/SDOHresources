@@ -118,6 +118,7 @@ h3.sub{font-size:16px;font-weight:600;margin:16px 0 2px;color:var(--teal)}
     <div class="row"><span class="lb">Isolation</span><div class="chips" data-one="iso" data-opts="Denies isolation|Reports loneliness or isolation"></div></div>
     <div class="row"><span class="lb">Suicidal Ideation</span><div class="chips" data-one="si" data-opts="Denied|Endorsed|Not assessed"></div></div>
     <div class="row"><label for="phq">PHQ-9 / GAD-7</label><div class="chips"><input type="number" id="phq" min="0" max="27" placeholder="PHQ-9" aria-label="PHQ-9 score" style="max-width:8em"><input type="number" id="gad" min="0" max="21" placeholder="GAD-7" aria-label="GAD-7 score" style="max-width:8em"></div></div>
+    <div class="row"><span class="lb">Presentation</span><div class="chips" data-many="pres" data-opts="Engaged and receptive|Ambivalent about resources|Declined assistance|Alert and oriented|Speech clear and coherent|Anxious or worried|Tearful or distressed|Needed slower pace or repetition"></div></div>
     <div class="row"><span class="lb">AI-CBT (MHO)</span><div class="chips" data-one="cbt" data-opts="Enrolled and engaged|Enrolled, not engaged|Not enrolled|Not applicable"></div></div>
     <div class="alert" id="esc" hidden role="alert">
       <b>Escalation Pathway</b>: AI-CBT is not sole management for PHQ-9 ≥ 20 or positive SI. Stay on the line. Imminent risk: 911. Otherwise 988, and notify the MD the same day.
@@ -137,6 +138,7 @@ h3.sub{font-size:16px;font-weight:600;margin:16px 0 2px;color:var(--teal)}
 
   <section class="step" id="s-wrap">
     <h2>4. Wrap-Up</h2>
+    <div class="row"><span class="lb">Interventions Used</span><div class="chips" data-many="tech" data-opts="Supportive counseling|Motivational interviewing|Problem-solving|Psychoeducation on heart health and SDOH|Benefits screening|Caregiver education and support|Safety assessment|Care coordination"></div></div>
     <div class="row"><span class="lb">Consent</span><label class="check"><input type="checkbox" id="consent"> Verbal consent to referrals and information sharing</label></div>
     <div class="row"><span class="lb">Teach-Back</span><label class="check"><input type="checkbox" id="tb"> Teach-back completed; understanding verbalized</label></div>
     <div class="row"><span class="lb">Referring Clinician Notified</span><div class="chips" data-one="notify" data-opts="Epic task reply|Epic staff message|Secure chat|Not applicable"></div></div>
@@ -357,7 +359,9 @@ const SRC = {'SW Outreach List':' as part of SW outreach', 'Patient / Caregiver 
 const list = a => a.length < 2 ? (a[0] || '') : a.length === 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
 const phoneOf = r => ((r.phone || '').match(/\d{3}-\d{3}-\d{4}(, option \d)?|^211$|^988$/) || [''])[0];
 const withPhone = r => phoneOf(r) ? `${r.name} (${phoneOf(r)})` : r.name;
-const purpose = r => lower((r.label || r.need).split(' – ')[0].replace(/ \(.*\)/, ''));
+const purpose = r => { let x = lower((r.label || r.need).split(' – ')[0].replace(/ \(.*\)/, '')).replace(/ \/ /g, ' or ');
+  if (x.toLowerCase() === r.name.toLowerCase() || r.name.toLowerCase().includes(x.toLowerCase())) x = lower(r.need.replace(/ \(.*\)/, '').replace(/ \/ /g, ' or '));
+  return x; };
 const mins = () => S.start ? Math.max(1, Math.round(((S.end || Date.now()) - S.start) / 60000)) : 0;
 const acted = x => Object.entries(S.acts).filter(([, a]) => a.includes(x)).map(([id]) => allById[id]).filter(Boolean);
 const uniq = a => a.filter((r, i) => a.findIndex(x => x.id === r.id) === i);
@@ -390,57 +394,105 @@ function opener() {
   const how = sel('modal') === 'Video' ? 'video' : 'phone';
   return fill(pick('open', ['Writer spoke with {w} by {m}{c}.', 'LCSW connected with {w} by {m}{c}.', 'Writer completed a {m} visit with {w}{c}.', 'LCSW met with {w} by {m}{c}.']), {w: who(), m: how, c: ctx});
 }
+const PHQ_SEV = n => n >= 20 ? 'severe' : n >= 15 ? 'moderately severe' : n >= 10 ? 'moderate' : n >= 5 ? 'mild' : 'minimal';
+const GAD_SEV = n => n >= 15 ? 'severe' : n >= 10 ? 'moderate' : n >= 5 ? 'mild' : 'minimal';
+function domains() {
+  const fin = many('fin'), food = many('food'), tr = many('trans'), dig = many('dig'), D2 = [];
+  const fd = [...fin.filter(x => x === 'Food cost burden'), ...food.filter(x => !/^No concerns/.test(x))].map(prose);
+  if (fd.length) D2.push({k:'food access', t:`${cap(list(fd))}`, i: pick('i-food', ['which may limit access to the low-sodium, heart-healthy diet recommended for heart health', 'which may affect adherence to recommended dietary changes', 'placing consistent access to heart-healthy meals at risk'])});
+  const td = tr.filter(x => x !== 'Independent').map(prose);
+  if (td.length) D2.push({k:'transportation', t: cap(list(td)), i: pick('i-tr', ['placing follow-up appointments and cardiac rehab attendance at risk', 'which may interfere with attending scheduled care', 'creating risk of missed visits and rehab sessions'])});
+  const md = fin.filter(x => /Medication|Extra Help/.test(x)).map(prose);
+  if (md.length) D2.push({k:'medication costs', t: cap(list(md)), i: pick('i-med', ['increasing risk of cost-related medication nonadherence', 'which may lead to skipped or rationed medications', 'placing consistent use of prescribed heart medications at risk'])});
+  if (fin.includes('Difficulty paying utilities')) D2.push({k:'utility costs', t:'Difficulty paying utilities', i: pick('i-ut', ['which may affect safe indoor temperatures and powered medical devices', 'with risk of service interruption affecting home safety'])});
+  if (fin.includes('Insurance or benefit questions')) D2.push({k:'benefits', t:'Insurance or benefit questions', i:'which may leave available plan benefits unused'});
+  if (sel('house') && sel('house') !== 'Stable') D2.push({k:'housing', t: cap(prose(sel('house'))), i:'which may disrupt the stability needed for self-management'});
+  const dd = dig.filter(x => !/^No concerns/.test(x)).map(prose);
+  if (dd.length) D2.push({k:'digital access', t: cap(list(dd)), i: pick('i-dig', ['which may limit use of MHO and remote monitoring tools', 'which may reduce engagement with MHO messaging and app-based care'])});
+  if (sel('cg') === 'No' || /Moderate|High/.test(sel('strain'))) D2.push({k:'caregiver support', t: sel('cg') === 'No' ? 'No identified caregiver' : `${cap(lower(sel('strain')))} caregiver strain`, i: sel('cg') === 'No' ? 'leaving gaps in home support if health changes' : 'increasing risk of caregiver burnout'});
+  if (sel('iso') === 'Reports loneliness or isolation') D2.push({k:'social isolation', t:'Reported loneliness or isolation', i: pick('i-iso', ['which may reduce engagement in care and is linked with poorer health outcomes', 'a recognized risk factor for poorer heart health outcomes'])});
+  return D2;
+}
+function strengths() {
+  const s = [];
+  many('sup').filter(x => x !== 'None identified').forEach(x => s.push(lower(x) + ' support'));
+  if (sel('cg') === 'Yes' && !/Moderate|High/.test(sel('strain'))) s.push('an involved caregiver');
+  if (sel('house') === 'Stable') s.push('stable housing');
+  if (many('trans').includes('Independent')) s.push('independent transportation');
+  if (sel('bhp') === 'Has BH provider') s.push('an established BH provider');
+  if (sel('cbt') === 'Enrolled and engaged') s.push('active AI-CBT engagement');
+  if (many('pres').includes('Engaged and receptive')) s.push('openness to support');
+  return s;
+}
+function bhSentences() {
+  const b = [];
+  if (sel('si') === 'Denied') b.push(pick('si', ['Patient denies SI.', 'Patient denied SI when screened.', 'SI screened and denied.']));
+  if (sel('si') === 'Endorsed') b.push('Patient endorses SI; escalation pathway followed (see Intervention).');
+  if (sel('si') === 'Not assessed') b.push('SI not assessed this encounter.');
+  const p = $('#phq').value, g = $('#gad').value;
+  if (p !== '') b.push(`PHQ-9 of ${p}, consistent with ${PHQ_SEV(+p)} depressive symptoms.`);
+  if (g !== '') b.push(`GAD-7 of ${g}, consistent with ${GAD_SEV(+g)} anxiety symptoms.`);
+  if (sel('bhp')) b.push({'Has BH provider':'Patient is established with a BH provider.', 'No BH provider':'No current BH provider.', 'Requests counseling referral':'Patient requests a counseling referral.'}[sel('bhp')]);
+  if (sel('iso') === 'Denies isolation') b.push('Denies feeling isolated.');
+  if (sel('cbt')) b.push(`AI-CBT (MHO): ${lower(sel('cbt'))}.`);
+  return b;
+}
+function presentation() {
+  const pr = many('pres').filter(x => !/Engaged and receptive|Ambivalent|Declined assistance/.test(x)).map(lower);
+  return pr.length ? fill(pick('pres', ['{W} presented as {x} by phone.', 'Over the phone, {w} was {x}.', '{W} was {x} throughout the call.']), {W: Who(), w: who(), x: list(pr)}) : '';
+}
+function impression(D2) {
+  const out = [];
+  if (D2.length) out.push(fill(pick('imp', ['Overall, {n} identified {b} ({x}) may affect heart health self-management.', 'Assessment indicates {n} active {b} ({x}) with potential impact on heart health self-management.', 'Identified {b} ({x}) present risk to consistent heart health self-management.']), {n: D2.length === 1 ? 'one' : D2.length, b: D2.length === 1 ? 'SDOH barrier' : 'SDOH barriers', x: list(D2.map(d => d.k))}));
+  const p = many('pres');
+  if (p.includes('Engaged and receptive')) out.push(pick('rec', [`${Who()} was engaged and receptive to resource linkage.`, `${Who()} engaged well and was open to resources.`, `${Who()} expressed interest in the resources offered.`]));
+  if (p.includes('Ambivalent about resources')) out.push(`${Who()} expressed ambivalence about resources; writer explored concerns and preferences.`);
+  if (p.includes('Declined assistance')) out.push(`${Who()} declined assistance at this time; resources remain available.`);
+  return out;
+}
 function assessProse() {
-  const P = [opener()];
-  const f = findings();
-  if (f.length) P.push(fill(pick('rep', ['{W} reports {x}.', '{W} describes {x}.', '{W} endorses {x}.', 'Concerns identified include {x}.']), {W: Who(), x: list(f)}));
-  const none = [...many('fin'), ...many('food'), ...many('dig')].some(x => /^No concerns/.test(x)) || many('trans').includes('Independent');
-  if (none && !f.length) P.push(pick('none', ['No resource barriers identified at this time.', `${Who()} denies current resource barriers.`, 'No unmet resource needs reported.']));
-  const live = [sel('live') && lower(sel('live')), sel('house') === 'Stable' && 'housing is stable'].filter(Boolean);
-  if (live.length) P.push(`${pick('livep', ['Patient', 'Patient', 'Pt'])} ${list(live)}.`.replace('Pt lives', 'Patient lives').replace(/^Patient housing/, 'Housing'));
+  const P = [opener()], D2 = domains();
+  const ctx = [sel('plan') && `${sel('plan')} member`, sel('mc') === 'Yes' && 'has Medi-Cal', sel('live') && lower(sel('live'))].filter(Boolean);
+  if (ctx.length) P.push(`Patient is ${list(ctx).replace(/^(Medicare|MSSP|SutterSelect|Sutter)/, 'a $1')}.`.replace('Patient is lives', 'Patient lives').replace(/, and lives/, ', and lives'));
+  const pr = presentation(); if (pr) P.push(pr);
+  if (D2.length) D2.forEach((d, i) => P.push(i === 0 ? `${fill(pick('dverb', ['{W} reports', '{W} describes', '{W} endorses']), {W: Who()})} ${lower(d.t)}, ${d.i}.` : `${pick('dv2' + i, ['Also reports', 'Additionally notes', 'Also identifies'])} ${lower(d.t)}, ${d.i}.`));
+  else if ([...many('fin'), ...many('food'), ...many('dig')].some(x => /^No concerns/.test(x))) P.push(pick('none', ['No resource barriers identified at this time.', `${Who()} denies current resource barriers.`, 'No unmet resource needs reported.']));
   const cg = [];
-  if (sel('cg') === 'Yes') cg.push(pick('cgy', ['caregiver identified', 'has an identified caregiver']));
-  if (sel('cg') === 'No') cg.push(pick('cgn', ['no identified caregiver', 'no caregiver identified']));
-  if (sel('strain')) cg.push(sel('strain') === 'None reported' ? 'no caregiver strain reported' : `${lower(sel('strain'))} caregiver strain`);
+  if (sel('cg') === 'Yes') cg.push('caregiver identified');
+  if (sel('strain') && !(/Moderate|High/.test(sel('strain')))) cg.push(sel('strain') === 'None reported' ? 'no caregiver strain reported' : 'mild caregiver strain');
   if (sel('ec')) cg.push(`emergency contact ${lower(sel('ec'))}`);
   if (sel('consentcg')) cg.push(`consent to contact caregiver: ${lower(sel('consentcg'))}`);
   if (cg.length) P.push(`Caregiver: ${list(cg)}.`);
-  const bh = [];
-  if (sel('si') === 'Denied') bh.push(pick('si', ['Patient denies SI.', 'Patient denied SI when screened.', 'SI screened and denied.']));
-  if (sel('si') === 'Endorsed') bh.push('Patient endorses SI; escalation pathway followed (see Intervention).');
-  const sc = [$('#phq').value !== '' && `PHQ-9 ${$('#phq').value}`, $('#gad').value !== '' && `GAD-7 ${$('#gad').value}`].filter(Boolean);
-  if (sc.length) bh.push(`${sc.join(', ').replace(/(PHQ-9|GAD-7) /g, '$1: ')}.`);
-  if (sel('bhp')) bh.push(`${sel('bhp').replace('Has BH provider', 'Established with BH provider').replace('No BH provider', 'No current BH provider').replace('Requests counseling referral', 'Requests counseling referral')}.`);
-  if (sel('iso') === 'Reports loneliness or isolation') bh.push(pick('iso', [`${Who()} reports loneliness/isolation.`, 'Endorses feeling isolated.', `${Who()} describes limited social contact.`]));
-  if (sel('iso') === 'Denies isolation') bh.push('Denies isolation.');
-  if (many('sup').length) bh.push(`Supports: ${list(many('sup').map(lower))}.`);
-  if (sel('cbt')) bh.push(`AI-CBT (MHO): ${lower(sel('cbt'))}.`);
-  if (bh.length) P.push(bh.join(' '));
-  const extra = $('#narr').value.trim();
-  if (extra) P.push(extra);
+  P.push(...bhSentences());
+  const st = strengths(); if (st.length) P.push(fill(pick('str', ['Strengths include {x}.', 'Protective factors include {x}.', 'Patient strengths: {x}.']), {x: list(st)}));
+  P.push(...impression(D2));
+  const extra = $('#narr').value.trim(); if (extra) P.push(extra);
   return P;
 }
 function interventions() {
-  const iv = [];
+  const iv = [], tech = many('tech').map(lower), needs = activeNeeds().map(lower);
+  if (tech.length || needs.length) iv.push(fill(pick('focus', ['Writer provided {t}{f}.', 'LCSW provided {t}{f}.', 'Session focused on {t}{f}.']), {t: tech.length ? list(tech) : 'resource navigation', f: needs.length ? pick('focus2', [` addressing ${list(needs)}`, ` related to ${list(needs)}`, ` targeting ${list(needs)}`]) : ''}));
   many('escact').forEach(x => iv.push(`Safety: ${lower(x)}.`));
-  acted('Referral Placed').forEach(r => iv.push(fill(pick('ref' + r.id, ['Writer placed referral to {r} for {n}.', 'LCSW submitted referral to {r} to address {n}.', 'Referral initiated with {r} for {n}.']), {r: withPhone(r), n: purpose(r)})));
-  acted('Warm Call Done').forEach(r => iv.push(fill(pick('warm' + r.id, ['Writer facilitated a 3-way call with {w} and {r}.', 'LCSW completed a warm handoff to {r} via 3-way call.', 'Warm 3-way call completed with {r}.']), {w: who(), r: withPhone(r)})));
+  const intake = r => /assessment|intake|enroll|visit|register/i.test(r.how || '') ? pick('next' + r.id, [' Program will contact patient to complete intake; waitlist may apply.', ' Patient informed the program will call to complete an eligibility assessment.', ' Advised patient to expect an intake call; waitlists are possible.']) : '';
+  acted('Referral Placed').forEach(r => iv.push(fill(pick('ref' + r.id, ['Writer placed referral to {r} for {n}.', 'LCSW submitted referral to {r} to address {n}.', 'Referral initiated with {r} for {n}.']), {r: withPhone(r), n: purpose(r)}) + intake(r)));
+  acted('Warm Call Done').forEach(r => iv.push(fill(pick('warm' + r.id, ['Writer facilitated a 3-way call with {w} and {r} for {n}; {w} connected directly with program staff.', 'LCSW completed a warm handoff to {r} via 3-way call to start {n}.', 'Warm 3-way call completed with {r}; next steps for {n} reviewed with {w} on the line.']), {w: who(), r: withPhone(r), n: purpose(r)})));
   const info = acted('Info Given').filter(r => !acted('Referral Placed').includes(r));
-  if (info.length) iv.push(fill(pick('info', ['Writer provided contact information for {x}.', 'Reviewed {x} with {w}, including how to connect.', 'Provided resource information: {x}.']), {x: list(info.map(withPhone)), w: who()}));
+  info.forEach(r => iv.push(fill(pick('info' + r.id, ['Provided {r} for {n} and reviewed eligibility and how to apply.', 'Reviewed {r} with {w} for {n}, including what to expect when calling.', 'Educated {w} on {r} for {n}.']), {r: withPhone(r), n: purpose(r), w: who()})));
   const mho = acted('Sent via MHO');
-  if (mho.length) iv.push(fill(pick('mho', ['Resources sent via MHO: {x}.', 'Writer sent the following resources to patient via MHO: {x}.', 'MHO message sent with information for {x}.']), {x: mho.map(r => r.name).join('; ')}));
-  acted('Declined').forEach(r => iv.push(`${Who()} declined ${r.name} at this time.`));
-  many('internal').forEach(x => iv.push(fill(pick('int' + x, ['Internal referral to {x}.', 'Routed to {x}.', 'Referred internally to {x}.']), {x})));
+  if (mho.length) iv.push(fill(pick('mho', ['Sent MHO message with program descriptions and phone numbers for {x} for patient reference.', 'Writer sent resource information via MHO for {x}.', 'MHO message sent so patient has {x} in writing.']), {x: list(mho.map(r => r.name))}));
+  acted('Declined').forEach(r => iv.push(`${Who()} declined ${r.name} at this time; resource remains available.`));
+  many('internal').forEach(x => { const [n, why] = x.split(' ('); iv.push(fill(pick('int' + x, ['Internal referral to {n}{w}.', 'Routed to {n}{w}.', 'Referred internally to {n}{w}.']), {n, w: why ? ' for ' + why.replace(')', '') : ''})); });
   if ($('#consent').checked) iv.push(pick('consent', [`${Who()} gave verbal consent to referrals and to sharing necessary information with receiving programs.`, `Verbal consent obtained from ${who()} for referrals and related information sharing.`, `${Who()} agreed to referrals and verbally consented to information sharing.`]));
+  iv.push(pick('safety', ['Reviewed when to call 911 or 988 and the Care Team line (855-320-5200) for questions.', 'Reinforced use of the Care Team line (855-320-5200), and 911 or 988 for emergencies.', 'Patient reminded of the Care Team line (855-320-5200) and emergency options (911, 988).']));
   if ($('#tb').checked) {
     const items = [...new Set([...acted('Referral Placed'), ...acted('Warm Call Done'), ...info, ...mho].map(r => r.name))];
     const x = items.length ? 'next steps for ' + list(items) : 'the plan of care';
     iv.push(fill(pick('tb', ['Writer completed teach-back with {w}, reviewing {x}. {W} verbalized understanding of all items.', 'Teach-back completed regarding {x}; {w} accurately restated next steps.', '{W} verbalized understanding of {x} via teach-back.']), {w: who(), W: Who(), x}));
   }
-  const other = $('#other').value.trim();
-  if (other) iv.push(other);
+  const other = $('#other').value.trim(); if (other) iv.push(other);
   return iv;
 }
+
 function lcswPlan() {
   const fu = sel('fu'), a = [];
   const conf = acted('Referral Placed').map(r => r.name);
@@ -494,7 +546,7 @@ function note(kind) {
     const sc = [$('#phq').value !== '' && `PHQ-9 ${$('#phq').value}`, $('#gad').value !== '' && `GAD-7 ${$('#gad').value}`].filter(Boolean);
     const bh = [sel('bhp') && `BH provider/supports: ${sel('bhp')}${many('sup').length ? '; supports: ' + list(many('sup').map(lower)) : ''}.`, sel('iso') && `Isolation: ${sel('iso')}.`, sel('si') && `SI: ${sel('si')}.`, sc.length && `Scores: ${sc.join('; ')}.`, sel('cbt') && `AI-CBT (MHO): ${sel('cbt')}.`].filter(Boolean);
     L.push('', 'BEHAVIORAL HEALTH PATHWAY REVIEW', ...(bh.length ? bh : ['***']));
-    const ap = [opener(), ...(findings().length ? [fill(pick('rep', ['{W} reports {x}.', '{W} describes {x}.', 'Concerns identified include {x}.']), {W: Who(), x: list(findings())})] : []), $('#narr').value.trim()].filter(Boolean);
+    const D2 = domains(), ap = [opener(), presentation(), ...D2.map((d, i) => `${i ? 'Also reports' : Who() + ' reports'} ${lower(d.t)}, ${d.i}.`), ...(strengths().length ? [`Strengths include ${list(strengths())}.`] : []), ...impression(D2), $('#narr').value.trim()].filter(Boolean);
     L.push('', 'ASSESSMENT', ap.join(' '));
     L.push('', 'INTERVENTION', ...(iv.length ? iv.map(x => '- ' + x) : ['***']));
     const pl = [...lp.map(x => 'LCSW to ' + x + '.'), ...pp, 'Patient to continue Sutter Sync Heart Health Program monitoring.'];
