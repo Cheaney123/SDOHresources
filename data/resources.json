@@ -471,23 +471,24 @@
    "id": "c22",
    "county": "Contra Costa",
    "need": "Transportation",
-   "label": "Paratransit / dial-a-ride – County Connection LINK (central county)",
-   "name": "County Connection LINK Paratransit",
-   "phone": "925-680-2134",
+   "label": "Paratransit / dial-a-ride – Way to Go Contra Costa helpline (countywide)",
+   "name": "Way to Go Contra Costa Transportation Helpline",
+   "phone": "855-234-7433",
    "medi": "No",
    "who": "Disability or health condition that prevents using the fixed-route bus; any insurance",
    "how": "Check MA plan transportation benefit first. Patient (or SW on 3-way) calls to request the ADA application; agencies have up to 21 days to decide, so start before cardiac rehab begins.",
-   "web": "countyconnection.com/paratransit",
-   "notes": "Serves central Contra Costa County. East county: Tri Delta Transit paratransit. West county: WestCAT / East Bay Paratransit (510-287-5000). Not sure which? Way to Go Contra Costa helpline 855-234-7433.",
-   "source": "Tri Delta Transit ADA rider guide (7/2026); 511 Contra Costa; MTC mobility managers",
-   "verified": "2026-11-20",
+   "web": "waytogocc.com",
+   "notes": "Helpline matches the patient to the right paratransit program by city. Central county: County Connection LINK (applications 925-680-2066, reservations 925-938-7433). East county: Tri Delta Transit. West county: WestCAT / East Bay Paratransit (510-287-5000).",
+   "source": "MTC County Mobility Managers page; County Connection paratransit",
+   "verified": "2026-12-14",
    "flag": null,
    "links": [
+    "https://www.waytogocc.com",
     "https://countyconnection.com/paratransit"
    ],
-   "summary": "Call 925-680-2134 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
+   "summary": "Call 855-234-7433. They will help you find the shared-ride van service for your city and apply. This is for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14"
   },
   {
    "id": "c23",
@@ -4061,21 +4062,21 @@
    "need": "Transportation",
    "label": "Paratransit / dial-a-ride – Sonoma County Paratransit",
    "name": "Sonoma County Paratransit",
-   "phone": "707-585-7516",
+   "phone": "707-565-7433",
    "medi": "No",
    "who": "Disability or health condition that prevents using the fixed-route bus; any insurance",
    "how": "Check MA plan transportation benefit first. Patient (or SW on 3-way) calls to request the ADA application; agencies have up to 21 days to decide, so start before cardiac rehab begins.",
    "web": "sctransit.com/paratransit",
-   "notes": "Santa Rosa Paratransit 707-546-1999; Petaluma Paratransit 707-778-4460.",
-   "source": "sctransit.com",
-   "verified": "2026-11-20",
+   "notes": "Ride reservations after approval: 707-573-3377 (8-5 weekdays, 9-5 weekends). Santa Rosa Paratransit 707-546-1999; Petaluma Paratransit 707-778-4460.",
+   "source": "sctransit.com/paratransit; SCP Rider's Guide (7/2026)",
+   "verified": "2026-12-14",
    "flag": null,
    "links": [
     "https://sctransit.com/paratransit"
    ],
-   "summary": "Call 707-585-7516 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
+   "summary": "Call 707-565-7433 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14"
   },
   {
    "id": "c178",
@@ -4083,23 +4084,23 @@
    "need": "Utilities",
    "label": "Energy bill help (LIHEAP) – North Coast Energy Services",
    "name": "North Coast Energy Services",
-   "phone": "707-495-4417",
+   "phone": "800-233-4480",
    "medi": "No",
    "who": "Income-based (federal LIHEAP guidelines); any insurance",
    "how": "Patient calls to apply; have recent utility bill, income proof and ID ready. Also screen for PG&E CARE/FERA and Medical Baseline (Statewide).",
    "web": "northcoastenergyservices.com",
    "notes": null,
-   "source": "CA Dept of Community Services & Development – provider directory (data.ca.gov)",
-   "verified": "2026-11-20",
+   "source": "CA Dept of Community Services & Development provider directory; MCE LIHEAP page (NCES pre-screening line)",
+   "verified": "2026-12-14",
    "flag": null,
    "links": [
     "Energy bill help: https://www.csd.ca.gov/Pages/Assistance-PayingMyEnergyBills.aspx",
     "PG&E CARE/FERA application (PDF): https://www.pge.com/assets/pge/localized/en/docs/account/billing-and-assistance/care-fera-application.pdf",
     "PG&E Medical Baseline: https://www.pge.com/medicalbaseline"
    ],
-   "summary": "Call 707-495-4417 to apply for help paying your gas or electric bill if your income is limited. Have a recent utility bill, proof of income and a photo ID ready.",
+   "summary": "Call 800-233-4480 to apply for help paying your gas or electric bill if your income is limited. Have a recent utility bill, proof of income and a photo ID ready.",
    "zcodes": "Z59.861 Financial insecurity, difficulty paying for utilities; Z59.12 Inadequate housing utilities",
-   "updated": "2026-11-20"
+   "updated": "2026-12-14"
   },
   {
    "id": "c179",
