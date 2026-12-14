@@ -108,11 +108,13 @@ h3.sub{font-size:16px;font-weight:600;margin:16px 0 2px;color:var(--teal)}
     <div class="row"><span class="lb">Food</span><div class="chips" data-many="food" data-opts="No concerns reported|Food insecurity|Unable to shop or cook|Needs home-delivered meals|Low-sodium diet support"></div></div>
     <div class="row"><span class="lb">Digital / Communication</span><div class="chips" data-many="dig" data-opts="No concerns reported|Limited phone or internet|Needs help with MHO or app|Hearing or vision barrier|Low health literacy"></div></div>
     <h3 class="sub">Caregiver Assessment</h3>
+    <p class="hint">Not written into the note. Used to find caregiver resources.</p>
     <div class="row"><span class="lb">Caregiver Identified</span><div class="chips" data-one="cg" data-opts="Yes|No"></div></div>
     <div class="row"><span class="lb">Caregiver Strain</span><div class="chips" data-one="strain" data-opts="None reported|Mild|Moderate|High"></div></div>
     <div class="row"><span class="lb">Emergency Contact</span><div class="chips" data-one="ec" data-opts="On file|Not on file|Updated in Epic"></div></div>
     <div class="row"><span class="lb">Consent to Contact Caregiver</span><div class="chips" data-one="consentcg" data-opts="Yes|No|Not applicable"></div></div>
     <h3 class="sub">Behavioral Health Pathway Review</h3>
+    <p class="hint">Not written into the note. Used for the safety prompt and BH resources; any safety steps you take are still documented.</p>
     <div class="row"><span class="lb">BH Provider</span><div class="chips" data-one="bhp" data-opts="Has BH provider|No BH provider|Requests counseling referral"></div></div>
     <div class="row"><span class="lb">Supports</span><div class="chips" data-many="sup" data-opts="Family|Friends|Faith community|Support group|None identified"></div></div>
     <div class="row"><span class="lb">Isolation</span><div class="chips" data-one="iso" data-opts="Denies isolation|Reports loneliness or isolation"></div></div>
@@ -394,18 +396,12 @@ function domains() {
   if (sel('house') && sel('house') !== 'Stable') D2.push({k:'housing', t: cap(prose(sel('house'))), i:'which may disrupt the stability needed for self-management'});
   const dd = dig.filter(x => !/^No concerns/.test(x)).map(prose);
   if (dd.length) D2.push({k:'digital access', t: cap(list(dd)), i: pick('i-dig', ['which may limit use of MHO and remote monitoring tools', 'which may reduce engagement with MHO messaging and app-based care'])});
-  if (sel('cg') === 'No' || /Moderate|High/.test(sel('strain'))) D2.push({k:'caregiver support', t: sel('cg') === 'No' ? 'No identified caregiver' : `${cap(lower(sel('strain')))} caregiver strain`, i: sel('cg') === 'No' ? 'leaving gaps in home support if health changes' : 'increasing risk of caregiver burnout'});
-  if (sel('iso') === 'Reports loneliness or isolation') D2.push({k:'social isolation', t:'Reported loneliness or isolation', i: pick('i-iso', ['which may reduce engagement in care and is linked with poorer health outcomes', 'a recognized risk factor for poorer heart health outcomes'])});
   return D2;
 }
 function strengths() {
   const s = [];
-  many('sup').filter(x => x !== 'None identified').forEach(x => s.push(lower(x) + ' support'));
-  if (sel('cg') === 'Yes' && !/Moderate|High/.test(sel('strain'))) s.push('an involved caregiver');
   if (sel('house') === 'Stable') s.push('stable housing');
   if (many('trans').includes('Independent')) s.push('independent transportation');
-  if (sel('bhp') === 'Has BH provider') s.push('an established BH provider');
-  if (sel('cbt') === 'Enrolled and engaged') s.push('active AI-CBT engagement');
   if (many('pres').includes('Engaged and receptive')) s.push('openness to support');
   return s;
 }
@@ -442,13 +438,6 @@ function assessProse() {
   const pr = presentation(); if (pr) P.push(pr);
   if (D2.length) D2.forEach((d, i) => P.push(i === 0 ? `${fill(pick('dverb', ['{W} reports', '{W} describes', '{W} endorses']), {W: Who()})} ${lower(d.t)}, ${d.i}.` : `${pick('dv2' + i, ['Also reports', 'Additionally notes', 'Also identifies'])} ${lower(d.t)}, ${d.i}.`));
   else if ([...many('fin'), ...many('food'), ...many('dig')].some(x => /^No concerns/.test(x))) P.push(pick('none', ['No resource barriers identified at this time.', `${Who()} denies current resource barriers.`, 'No unmet resource needs reported.']));
-  const cg = [];
-  if (sel('cg') === 'Yes') cg.push('caregiver identified');
-  if (sel('strain') && !(/Moderate|High/.test(sel('strain')))) cg.push(sel('strain') === 'None reported' ? 'no caregiver strain reported' : 'mild caregiver strain');
-  if (sel('ec')) cg.push(`emergency contact ${lower(sel('ec'))}`);
-  if (sel('consentcg')) cg.push(`consent to contact caregiver: ${lower(sel('consentcg'))}`);
-  if (cg.length) P.push(`Caregiver: ${list(cg)}.`);
-  P.push(...bhSentences());
   const st = strengths(); if (st.length) P.push(fill(pick('str', ['Strengths include {x}.', 'Protective factors include {x}.', 'Patient strengths: {x}.']), {x: list(st)}));
   P.push(...impression(D2));
   const extra = $('#narr').value.trim(); if (extra) P.push(extra);
