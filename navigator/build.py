@@ -32,7 +32,7 @@ def ref(r):
     if re.search(r"SOC 873|health care certification", h): return "form"
     if re.search(r"provider (sends|submits)|Community Supports", h, re.I): return "provider"
     if re.search(r"SW 3-way|SW on 3-way|warm call", h, re.I): return "warm"
-    if re.search(r"\bSW calls|or SW\b|family or SW|caregiver or SW|clinician sends|licensed provider \(MD, NP, PA, RN, LCSW", h): return "sw"
+    if re.search(r"SW can refer|\bSW calls|or SW\b|family or SW|caregiver or SW|clinician sends|licensed provider \(MD, NP, PA, RN, LCSW", h): return "sw"
     return "self"
 
 KEEP = ["id", "county", "need", "name", "label", "phone", "medi", "who", "how", "notes", "links", "flag", "summary", "summaryByMedi"]
