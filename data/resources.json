@@ -2325,7 +2325,7 @@
    "phone": "415-355-6700",
    "medi": "No",
    "who": "Adults 60+ and family caregivers; any insurance",
-   "how": "Patient, caregiver or SW calls and asks for the Intake & Resource Specialist; most services take self-referral. Multiple languages.",
+   "how": "Patient or caregiver calls and asks for the Intake & Resource Specialist; most services take self-referral. Multiple languages.",
    "web": "sfhsa.org/das",
    "notes": "Toll-free 800-814-0009. Hub M–F 8–5 (2 Gough St walk-in). Same line for APS reports.",
    "source": "SF Human Services Agency – Contact DAS (sfhsa.org)",
@@ -2336,7 +2336,7 @@
    ],
    "summary": "Call 415-355-6700 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14"
   },
   {
    "id": "c102",
@@ -2513,15 +2513,14 @@
    "phone": "415-355-6700",
    "medi": "No",
    "who": "SF residents age 60+, or adults with disabilities, who are homebound and can't shop for or cook their own meals",
-   "how": "SW can refer two ways: call the DAS Benefits & Resources Hub (415-355-6700) and ask for home-delivered meals, or submit a provider referral online through DAS GetCare (linked from the DAS Hub page; for community providers and discharge planners). Patient or family can also call to apply. DAS screens eligibility and assigns a meal provider.",
+   "how": "Patient or family calls DAS (415-355-6700) to apply for home-delivered meals. DAS screens eligibility and assigns a meal provider.",
    "web": "sfhsa.org/das",
    "notes": "Helpline also 800-814-0009 (TTY 711). Adults with disabilities under 60: DAS routes to the AWD Home-Delivered Meals program (Project Open Hand). Dining sites and home-delivered groceries: same number.",
-   "source": "sfhsa.org Disability + Aging Services Groceries + Meals page; sfhsa.org DAS Hub page",
+   "source": "sfhsa.org Disability + Aging Services Groceries + Meals page",
    "verified": "2026-12-14",
    "flag": null,
    "links": [
-    "Home-delivered meals (DAS): https://sfhsa.org/node/6371",
-    "DAS Hub and online provider referrals (DAS GetCare): https://sfhsa.org/node/9256"
+    "Home-delivered meals (DAS): https://sfhsa.org/node/6371"
    ],
    "summary": "Call 415-355-6700 to sign up. They offer healthy meals delivered to your home, or meals at a community dining site near you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
