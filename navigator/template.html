@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Navigator</title>
+<meta name="claude:search" content="A social work phone-call navigator for care teams. During a call the worker picks the county, ticks assessment findings, sees matching community resources with how each referral is placed, marks referrals and messages, and copies a finished progress note. Nothing typed is saved; it is a no-PHI checklist and note builder with a teal header and a live note panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a19);--ink:light-dark(#1f3433,#e4efee);--mute:light-dark(#4f6261,#a9bcbb);--line:light-dark(#d5e3e2,#2a3d3c);--soft:light-dark(#eef7f6,#16302e);--teal:light-dark(#008080,#3cc4bd);--deep:#1f3433;--breezy:#01efe1;--yel:#efc469;--red:light-dark(#b3261e,#ff8a80);--redbg:light-dark(#fdecea,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Arial,sans-serif;margin:0;line-height:1.15}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--breezy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(28px,4vw,40px);font-weight:700}
+header p{margin:4px 0 0;color:#c6dedc;font-size:15px}
+.hd-r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.phi{background:var(--yel);color:#1f3433;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.tbtn{background:transparent;border:2px solid #01efe1;color:#fff;border-radius:10px;padding:9px 14px;min-height:44px;font-weight:500}
+.tbtn.on{background:#01efe1;color:#1f3433}
+#timer{font:600 18px Sora,Arial,sans-serif;min-width:4.5ch;text-align:center}
+.safety{background:var(--yel);color:#1f3433;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;align-items:center}
+.safety b{font-family:Sora,Arial,sans-serif}
+</style>
+<header>
+  <div>
+    <h1>Call Navigator</h1>
+    <p>Social Work Phone Visits | Sutter Sync Heart Health Program</p>
+  </div>
+  <div class="hd-r">
+    <span class="phi">No PHI: Nothing Is Saved</span>
+    <span id="timer" aria-live="polite">0:00</span>
+    <button class="tbtn" id="tStart" type="button">Start Call</button>
+    <button class="tbtn" id="reset" type="button">New Call</button>
+  </div>
+</header>
+<div class="safety" role="note">
+  <b>Safety First</b>
+  <span><b>911</b> imminent risk</span>
+  <span><b>988</b> SI or crisis, then notify MD</span>
+  <span><b>APS 833-401-0832</b> phone report now, SOC 341 within 2 working days</span>
+  <span><b>LTC Ombudsman 800-231-4024</b> facility concerns</span>
+</div>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding:20px max(4vw,16px) 48px;max-width:1500px;margin:0 auto}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+section.step{border-top:3px solid var(--teal);padding:16px 0 22px}
+section.step>h2{font-size:22px;font-weight:600;margin-bottom:4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:8px 14px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.row>label,.row>.lb{font-weight:500;padding-top:9px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row>label,.row>.lb{padding-top:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;line-height:1.2}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.auto[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--teal);border-style:dashed}
+select,input[type=number],textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;font-size:16px;min-height:44px;width:100%;max-width:24em}
+textarea{max-width:none;min-height:96px;resize:vertical}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check input{width:22px;height:22px;accent-color:#008080}
+h3.sub{font-size:16px;font-weight:600;margin:16px 0 2px;color:var(--teal)}
+.alert{background:var(--redbg);color:var(--red);border-radius:10px;padding:12px 14px;margin:10px 0;font-weight:500}
+.alert[hidden]{display:none}
+.alert ul{margin:6px 0 0;padding-left:20px}
+.heard{background:var(--soft);border-radius:14px;padding:4px 14px 14px;margin:6px 0 10px}
+.heard .chip{font-size:16px;border-color:var(--teal)}
+</style>
+<main>
+<div id="flow">
+  <section class="step" id="s-setup">
+    <h2>1. Call Setup</h2>
+    <p class="hint">Pick, don't type. Do not enter names, dates of birth, MRNs, addresses or phone numbers.</p>
+    <div class="row"><label for="county">County</label><select id="county"><option value="">Choose County</option></select></div>
+    <div class="row"><span class="lb">Medi-Cal</span><div class="chips" data-one="mc" data-opts="Yes|No|Unsure"></div></div>
+    <div class="row"><span class="lb">Health Plan</span><div class="chips" data-one="plan" data-opts="Medicare Advantage|MSSP (Original Medicare)|SutterSelect|Sutter Health Plan"></div></div>
+    <div class="row"><span class="lb">Referral Source</span><div class="chips" data-one="src" data-opts="Epic Task (.syncswadhoc)|RN|Cardiologist / APP|Pharmacist / Pharm Tech|Nutritionist|Health Educator|MHO SDOH Check-In|Customer Service|SW Outreach List|Patient / Caregiver Request"></div></div>
+    <div class="row"><span class="lb">Spoke With</span><div class="chips" data-one="who" data-opts="Patient|Patient and Caregiver|Caregiver|Unable to Reach"></div></div>
+    <div class="row"><span class="lb">Visit Type</span><div class="chips" data-one="modal" data-opts="Phone|Video"></div></div>
+    <div class="row" id="vmRow" hidden><span class="lb">Outreach Attempt</span><div class="chips" data-one="vm" data-opts="Voicemail left with callback number|No voicemail (box full or not set up)|MHO message sent"></div></div>
+    <div class="row"><label for="interp">Interpreter</label><select id="interp"><option value="">Not Used</option><option>Spanish</option><option>Cantonese</option><option>Mandarin</option><option>Vietnamese</option><option>Tagalog</option><option>Russian</option><option>Punjabi</option><option>Other Language</option></select></div>
+    <div class="row"><span class="lb">Reason for Encounter</span><div class="chips" data-many="reason" data-opts="Positive SDOH Screen|Medication Affordability|Transportation Barrier|Food Insecurity|Housing Concern|Utility Costs|Caregiver Gap or Strain|Social Isolation|Mood Screen Outlier|Low Engagement / Access Barrier|Benefits or Insurance Question"></div></div>
+    <div class="row"><span class="lb">Patient-Identified Priorities</span><div class="chips" data-many="prio" data-opts="Getting to appointments|Affording medications|Having enough food|Paying bills or utilities|Help for my caregiver|Feeling less alone|Managing stress or mood|Staying safely at home|Using MHO or the app|Understanding my benefits"></div></div>
+  </section>
+
+  <section class="step" id="s-assess">
+    <h2>2. Assessment</h2>
+    <p class="hint">Match depth to the referral reason. Only what you tick goes in the note. Findings with a resource need fill step 3 automatically.</p>
+    <div class="heard"><h3 class="sub">What You're Hearing</h3>
+    <p class="hint">Click what they tell you. It fills in the findings below, the matching resources and the note.</p>
+    <div class="chips" data-many="said" data-opts="Hard to pay for food|Can't get to the store or cook|Hard to afford medications|Behind on utility bills|No ride to appointments|Can't get to cardiac rehab|Caregiver is worn out|No one to help at home|Feeling lonely|Feeling down or stressed|Worried about housing|Trouble with MHO or the app|No working phone or internet|Questions about insurance or benefits"></div></div>
+    <h3 class="sub">Resource Assessment</h3>
+    <div class="row"><span class="lb">Financial / Insurance</span><div class="chips" data-many="fin" data-opts="No concerns reported|Medication cost burden|Difficulty paying utilities|Food cost burden|Insurance or benefit questions|May qualify for Extra Help / Medicare Savings"></div></div>
+    <div class="row"><span class="lb">Living Situation</span><div class="chips" data-one="live" data-opts="Lives alone|Lives with spouse or partner|Lives with family|Assisted living or facility"></div></div>
+    <div class="row"><span class="lb">Housing</span><div class="chips" data-one="house" data-opts="Stable|At risk of losing housing|Home safety or repair concern"></div></div>
+    <div class="row"><span class="lb">Transportation</span><div class="chips" data-many="trans" data-opts="Independent|Relies on family or friends|Needs rides to medical appointments|Needs rides to cardiac rehab|Missed appointments due to transportation"></div></div>
+    <div class="row"><span class="lb">Food</span><div class="chips" data-many="food" data-opts="No concerns reported|Food insecurity|Unable to shop or cook|Needs home-delivered meals|Low-sodium diet support"></div></div>
+    <div class="row"><span class="lb">Digital / Communication</span><div class="chips" data-many="dig" data-opts="No concerns reported|Limited phone or internet|Needs help with MHO or app|Hearing or vision barrier|Low health literacy"></div></div>
+    <h3 class="sub">Caregiver Assessment</h3>
+    <div class="row"><span class="lb">Caregiver Identified</span><div class="chips" data-one="cg" data-opts="Yes|No"></div></div>
+    <div class="row"><span class="lb">Caregiver Strain</span><div class="chips" data-one="strain" data-opts="None reported|Mild|Moderate|High"></div></div>
+    <div class="row"><span class="lb">Emergency Contact</span><div class="chips" data-one="ec" data-opts="On file|Not on file|Updated in Epic"></div></div>
+    <div class="row"><span class="lb">Consent to Contact Caregiver</span><div class="chips" data-one="consentcg" data-opts="Yes|No|Not applicable"></div></div>
+    <h3 class="sub">Behavioral Health Pathway Review</h3>
+    <div class="row"><span class="lb">BH Provider</span><div class="chips" data-one="bhp" data-opts="Has BH provider|No BH provider|Requests counseling referral"></div></div>
+    <div class="row"><span class="lb">Supports</span><div class="chips" data-many="sup" data-opts="Family|Friends|Faith community|Support group|None identified"></div></div>
+    <div class="row"><span class="lb">Isolation</span><div class="chips" data-one="iso" data-opts="Denies isolation|Reports loneliness or isolation"></div></div>
+    <div class="row"><span class="lb">Suicidal Ideation</span><div class="chips" data-one="si" data-opts="Denied|Endorsed|Not assessed"></div></div>
+    <div class="row"><label for="phq">PHQ-9 / GAD-7</label><div class="chips"><input type="number" id="phq" min="0" max="27" placeholder="PHQ-9" aria-label="PHQ-9 score" style="max-width:8em"><input type="number" id="gad" min="0" max="21" placeholder="GAD-7" aria-label="GAD-7 score" style="max-width:8em"></div></div>
+    <div class="row"><span class="lb">AI-CBT (MHO)</span><div class="chips" data-one="cbt" data-opts="Enrolled and engaged|Enrolled, not engaged|Not enrolled|Not applicable"></div></div>
+    <div class="alert" id="esc" hidden role="alert">
+      <b>Escalation Pathway</b>: AI-CBT is not sole management for PHQ-9 ≥ 20 or positive SI. Stay on the line. Imminent risk: 911. Otherwise 988, and notify the MD the same day.
+      <div class="chips" data-many="escact" data-opts="Stayed on line with patient|Connected to 988|Called 911|MD notified same day|Clinical BH evaluation requested" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section class="step" id="s-res">
+    <h2>3. Resources and Referrals</h2>
+    <p class="hint">Dashed needs came from your assessment; tap to add or remove. Mark what you did with each resource.</p>
+    <div class="row"><span class="lb">Needs</span><div class="chips" id="needs"></div></div>
+    <div class="row"><span class="lb">Show</span><div class="chips" data-one="mode" data-opts="Referrals I Can Place|All Resources"></div></div>
+    <div id="list"></div>
+    <h3 class="sub">Internal Team Referrals</h3>
+    <div class="chips" data-many="internal" data-opts="Pharmacy Technician (medication costs)|Nutritionist (food access)|Health Educator (MHO / app onboarding)|Pharmacist (medication review)|RN Care Team|PCP / Cardiologist (BH referral)|Behavioral Health Clinician"></div>
+  </section>
+
+  <section class="step" id="s-wrap">
+    <h2>4. Wrap-Up</h2>
+    <div class="row"><span class="lb">Consent</span><label class="check"><input type="checkbox" id="consent"> Verbal consent to referrals and information sharing</label></div>
+    <div class="row"><span class="lb">Teach-Back</span><label class="check"><input type="checkbox" id="tb"> Teach-back completed; understanding verbalized</label></div>
+    <div class="row"><span class="lb">Referring Clinician Notified</span><div class="chips" data-one="notify" data-opts="Epic task reply|Epic staff message|Secure chat|Not applicable"></div></div>
+    <div class="row"><span class="lb">SW Follow-Up</span><div class="chips" data-one="fu" data-opts="2 business days|1 week|2 weeks|30 days|No SW follow-up needed"></div></div>
+    <div class="row"><span class="lb">Task Routed</span><div class="chips" data-one="task" data-opts="Yes|No"></div></div>
+    <div class="row"><label for="narr">Add to Assessment</label><textarea id="narr" placeholder="Optional clinical impression. No identifiers."></textarea></div>
+    <div class="row"><label for="other">Add to Intervention</label><textarea id="other" placeholder="Optional. No identifiers."></textarea></div>
+  </section>
+</div>
+
+<style>
+aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:10px}
+@media(max-width:980px){aside{position:static;max-height:none}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:none;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--soft);font-weight:500}
+.tab[aria-selected=true]{background:var(--deep);color:#fff}
+.paper{border:1.5px solid var(--line);border-radius:14px;background:var(--soft);display:flex;flex-direction:column;min-height:360px;flex:1;overflow:hidden}
+.paper pre{margin:0;padding:16px;white-space:pre-wrap;font:14.5px/1.5 Roboto,Arial,sans-serif;overflow:auto;flex:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copy{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
+#copied{color:var(--teal);font-weight:500}
+</style>
+<aside aria-label="Output">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabNote" aria-selected="true" type="button">Progress Note</button>
+    <button class="tab" role="tab" id="tabAssess" aria-selected="false" type="button">Assessment</button>
+    <button class="tab" role="tab" id="tabMsg" aria-selected="false" type="button">MHO Message</button>
+  </div>
+  <div class="alert" id="phiWarn" hidden></div>
+  <div class="paper"><pre id="out" tabindex="0"></pre></div>
+  <div class="bar"><button class="copy" id="copy" type="button">Copy Progress Note</button><button class="tab" id="reword" type="button">Reword</button><span id="copied" aria-live="polite"></span></div>
+  <p class="hint">Fills in as you go. Unanswered Epic SmartLists stay as {…} so you can pick them in Epic. @ADDRESSFULL1@ and @HOMEPHONE@ stay as Epic tokens.</p>
+</aside>
+</main>
+
+<style>
+.card{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.card.done{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+.ch{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+.ch h4{font:600 17px/1.25 Sora,Arial,sans-serif;margin:0}
+.ph{border:none;background:none;color:var(--teal);font:700 17px Roboto,Arial,sans-serif;padding:4px 0;min-height:32px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:13px;border-radius:6px;padding:3px 8px;background:var(--soft);color:var(--ink)}
+.tag.p-sw,.tag.p-provider{background:#008080;color:#fff}
+.tag.p-warm{background:#01efe1;color:#1f3433}
+.tag.p-form,.tag.p-self{background:var(--soft)}
+.tag.mc{background:#efc469;color:#1f3433}
+.howto{margin:4px 0 8px;font-size:15px}
+details{font-size:14.5px;color:var(--mute)}
+details summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:32px;display:flex;align-items:center}
+details p{margin:4px 0}
+details a{color:var(--teal);word-break:break-word}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acts .chip{font-size:14px;min-height:38px;padding:6px 12px}
+.empty{color:var(--mute);padding:14px;border:1.5px dashed var(--line);border-radius:14px;margin:12px 0}
+</style>
+
+<script id="resdata" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('resdata').textContent);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const NEEDS = [
+  ['Food',['Food']], ['Transportation',['Transportation']], ['Utilities',['Utilities']],
+  ['Caregiver Support',['Caregiver (strain, lack of support)']], ['Aging Services',['Aging & caregiver info (AAA)','Aging info']],
+  ['Behavioral Health',['Behavioral health','Isolation / mood']], ['Housing & Legal',['Housing & legal','Housing / all needs']],
+  ['Medication Costs',['Medication affordability']], ['Insurance & Benefits',['Insurance / benefits','Plan benefits']], ['Phone Access',['Phone access']]
+];
+const NEEDMAP = {
+  'Medication cost burden':['Medication Costs','Insurance & Benefits'], 'Difficulty paying utilities':['Utilities'], 'Food cost burden':['Food'],
+  'Insurance or benefit questions':['Insurance & Benefits'], 'May qualify for Extra Help / Medicare Savings':['Medication Costs','Insurance & Benefits'],
+  'At risk of losing housing':['Housing & Legal'], 'Home safety or repair concern':['Housing & Legal'],
+  'Relies on family or friends':['Transportation'], 'Needs rides to medical appointments':['Transportation'], 'Needs rides to cardiac rehab':['Transportation'], 'Missed appointments due to transportation':['Transportation'],
+  'Food insecurity':['Food'], 'Unable to shop or cook':['Food'], 'Needs home-delivered meals':['Food'], 'Low-sodium diet support':['Food'],
+  'Limited phone or internet':['Phone Access'],
+  'cg:No':['Caregiver Support','Aging Services'], 'strain:Moderate':['Caregiver Support'], 'strain:High':['Caregiver Support','Aging Services'],
+  'Requests counseling referral':['Behavioral Health'], 'Reports loneliness or isolation':['Behavioral Health'],
+  'Medication Affordability':['Medication Costs'], 'Transportation Barrier':['Transportation'], 'Food Insecurity':['Food'], 'Housing Concern':['Housing & Legal'],
+  'Getting to appointments':['Transportation'], 'Affording medications':['Medication Costs'], 'Having enough food':['Food'], 'Paying bills or utilities':['Utilities'],
+  'Help for my caregiver':['Caregiver Support'], 'Feeling less alone':['Behavioral Health'], 'Managing stress or mood':['Behavioral Health'], 'Staying safely at home':['Housing & Legal','Aging Services'],
+  'Using MHO or the app':['Phone Access'], 'Understanding my benefits':['Insurance & Benefits'],
+  'Utility Costs':['Utilities'], 'Caregiver Gap or Strain':['Caregiver Support'], 'Social Isolation':['Behavioral Health'], 'Benefits or Insurance Question':['Insurance & Benefits']
+};
+// "What you're hearing": each phrase fills in assessment findings (many) and single choices (one)
+const SAID = {
+  'Hard to pay for food': {fin:['Food cost burden'], food:['Food insecurity'], prio:['Having enough food'], reason:['Food Insecurity']},
+  "Can't get to the store or cook": {food:['Unable to shop or cook','Needs home-delivered meals'], prio:['Having enough food']},
+  'Hard to afford medications': {fin:['Medication cost burden'], prio:['Affording medications'], reason:['Medication Affordability']},
+  'Behind on utility bills': {fin:['Difficulty paying utilities'], prio:['Paying bills or utilities'], reason:['Utility Costs']},
+  'No ride to appointments': {trans:['Needs rides to medical appointments'], prio:['Getting to appointments'], reason:['Transportation Barrier']},
+  "Can't get to cardiac rehab": {trans:['Needs rides to cardiac rehab'], prio:['Getting to appointments'], reason:['Transportation Barrier']},
+  'Caregiver is worn out': {one:{cg:'Yes', strain:'High'}, prio:['Help for my caregiver'], reason:['Caregiver Gap or Strain']},
+  'No one to help at home': {one:{cg:'No'}, prio:['Staying safely at home'], reason:['Caregiver Gap or Strain']},
+  'Feeling lonely': {one:{iso:'Reports loneliness or isolation'}, prio:['Feeling less alone'], reason:['Social Isolation']},
+  'Feeling down or stressed': {prio:['Managing stress or mood']},
+  'Worried about housing': {one:{house:'At risk of losing housing'}, prio:['Staying safely at home'], reason:['Housing Concern']},
+  'Trouble with MHO or the app': {dig:['Needs help with MHO or app'], prio:['Using MHO or the app'], reason:['Low Engagement / Access Barrier']},
+  'No working phone or internet': {dig:['Limited phone or internet'], prio:['Using MHO or the app'], reason:['Low Engagement / Access Barrier']},
+  'Questions about insurance or benefits': {fin:['Insurance or benefit questions'], prio:['Understanding my benefits'], reason:['Benefits or Insurance Question']}
+};
+const PATH = {sw:'You Can Refer', provider:'Provider Referral', warm:'Warm 3-Way Call', form:'Patient Applies + Provider Form', self:'Patient Calls'};
+const ORDER = {sw:0, provider:1, warm:2, form:3, self:4};
+const ACTS = ['Referral Placed','Warm Call Done','Info Given','Sent via MHO','Declined'];
+
+let S;
+const fresh = () => ({one:{mode:'Referrals I Can Place', modal:'Phone'}, many:{}, off:{}, needOver:{}, acts:{}, start:0, end:0, tab:'note', seed:String(Math.random())});
+S = fresh();
+
+// county list
+const counties = [...new Set(D.county.map(r => r.county))].sort();
+$('#county').insertAdjacentHTML('beforeend', counties.map(c => `<option>${esc(c)}</option>`).join(''));
+
+// chip groups
+for (const g of $$('[data-one],[data-many]')) {
+  const one = g.dataset.one, many = g.dataset.many, key = one || many;
+  g.innerHTML = g.dataset.opts.split('|').map(o => `<button type="button" class="chip" aria-pressed="false" data-k="${key}" data-v="${esc(o)}" data-t="${one ? 'one' : 'many'}">${esc(o)}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.chip[data-k]'); if (!b) return;
+  const k = b.dataset.k, v = b.dataset.v;
+  if (b.dataset.t === 'one') S.one[k] = sel(k) === v ? '-' : v;
+  else {
+    const set = new Set(S.many[k] || []), off = new Set(S.off[k] || []);
+    if (many(k).includes(v)) { set.delete(v); off.add(v); } else { set.add(v); off.delete(v); }
+    S.many[k] = [...set]; S.off[k] = [...off];
+  }
+  render();
+});
+
+const heard = () => (S.many.said || []).map(x => SAID[x]).filter(Boolean);
+const sel = (k) => { const v = S.one[k]; if (v === '-') return ''; if (v) return v; for (const h of heard()) if (h.one && h.one[k]) return h.one[k]; return ''; };
+const many = (k) => { const off = new Set(S.off[k] || []); return [...new Set([...(S.many[k] || []), ...(k === 'said' ? [] : heard().flatMap(h => h[k] || []))])].filter(v => !off.has(v)); };
+const isMc = r => /yes|medi-cal/i.test(r.medi || '') && !/crisis: no/i.test(r.medi || '');
+
+function autoNeeds() {
+  const set = new Set();
+  const add = key => (NEEDMAP[key] || []).forEach(n => set.add(n));
+  ['fin','trans','food','dig','reason','prio'].forEach(k => many(k).forEach(add));
+  ['house','bhp','iso'].forEach(k => add(sel(k)));
+  add('cg:' + sel('cg')); add('strain:' + sel('strain'));
+  return set;
+}
+function activeNeeds() {
+  const auto = autoNeeds();
+  return NEEDS.filter(([k]) => k in S.needOver ? S.needOver[k] : auto.has(k)).map(([k]) => k);
+}
+function resources() {
+  const c = $('#county').value, mc = sel('mc'), act = activeNeeds();
+  if (!act.length) return [];
+  const cats = new Set(NEEDS.filter(([k]) => act.includes(k)).flatMap(([, m]) => m));
+  let rs = [...D.county.filter(r => r.county === c && cats.has(r.need)), ...D.state.filter(r => cats.has(r.need))];
+  if (mc === 'No') rs = rs.filter(r => !isMc(r));
+  return rs;
+}
+const allById = Object.fromEntries([...D.county, ...D.state].map(r => [r.id, r]));
+
+function drawNeeds() {
+  const auto = autoNeeds(), act = activeNeeds();
+  $('#needs').innerHTML = NEEDS.map(([k]) => {
+    const on = act.includes(k), a = auto.has(k) && !(k in S.needOver);
+    return `<button type="button" class="chip${a ? ' auto' : ''}" aria-pressed="${on}" data-need="${esc(k)}">${esc(k)}</button>`;
+  }).join('');
+}
+$('#needs').addEventListener('click', e => {
+  const b = e.target.closest('[data-need]'); if (!b) return;
+  const k = b.dataset.need, on = b.getAttribute('aria-pressed') === 'true';
+  S.needOver[k] = !on; render();
+});
+
+function drawList() {
+  const c = $('#county').value;
+  if (!c) { $('#list').innerHTML = '<div class="empty">Choose the county in step 1 to see county resources.</div>'; return; }
+  let rs = resources();
+  if (!activeNeeds().length) { $('#list').innerHTML = '<div class="empty">Tick assessment findings or pick a need above.</div>'; return; }
+  const all = sel('mode') === 'All Resources';
+  const shown = rs.filter(r => all || ['sw','provider','warm'].includes(r.ref) || S.acts[r.id]?.length);
+  shown.sort((a, b) => ORDER[a.ref] - ORDER[b.ref] || (a.county ? 0 : 1) - (b.county ? 0 : 1));
+  const hidden = rs.length - shown.length;
+  const mcU = sel('mc') === 'Unsure';
+  $('#list').innerHTML = (shown.map(r => {
+    const a = S.acts[r.id] || [];
+    const links = (r.links || []).map(l => { const m = l.match(/^(.*?):\s*(https:\/\/\S+)$/) || [null, l, l]; return `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1] || m[2])}</a>`; }).join('<br>');
+    return `<div class="card${a.length ? ' done' : ''}">
+      <div class="ch"><h4>${esc(r.name)}</h4><button type="button" class="ph" data-copy="${esc(r.phone)}" title="Copy number">${esc(r.phone || '')}</button></div>
+      <div class="tags"><span class="tag p-${r.ref}">${PATH[r.ref]}</span><span class="tag">${esc(r.county || 'Statewide')} · ${esc(r.need)}</span>${isMc(r) ? `<span class="tag mc">${mcU ? 'Medi-Cal Only: Confirm Coverage' : 'Medi-Cal'}</span>` : ''}${r.flag ? `<span class="tag mc">Check: ${esc(r.flag)}</span>` : ''}</div>
+      <p class="howto">${esc(r.how || '')}</p>
+      <details><summary>Who It's For, Notes and Links</summary>${r.who ? `<p><b>Who:</b> ${esc(r.who)}</p>` : ''}${r.notes ? `<p><b>Notes:</b> ${esc(r.notes)}</p>` : ''}${links ? `<p>${links}</p>` : ''}</details>
+      <div class="acts">${ACTS.map(x => `<button type="button" class="chip" data-res="${esc(r.id)}" data-act="${x}" aria-pressed="${a.includes(x)}">${x}</button>`).join('')}</div>
+    </div>`;
+  }).join('') || '<div class="empty">No referrals you can place for these needs here. Switch Show to All Resources.</div>')
+  + (hidden && !all ? `<div class="empty">${hidden} more resource${hidden > 1 ? 's' : ''} the patient calls directly. Switch Show to All Resources to see ${hidden > 1 ? 'them' : 'it'}.</div>` : '');
+}
+$('#list').addEventListener('click', e => {
+  const p = e.target.closest('[data-copy]');
+  if (p) { copyText(p.dataset.copy, 'Number copied'); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = b.dataset.res, x = b.dataset.act, set = new Set(S.acts[id] || []);
+  set.has(x) ? set.delete(x) : set.add(x);
+  if (x === 'Declined' && set.has('Declined')) ['Referral Placed','Warm Call Done'].forEach(y => set.delete(y));
+  S.acts[id] = [...set]; render();
+});
+
+// ---------- note ----------
+const who = () => ({ 'Caregiver':'caregiver', 'Patient and Caregiver':'patient and caregiver' })[sel('who')] || 'patient';
+const Who = () => who()[0].toUpperCase() + who().slice(1);
+const KEEP = /^(Epic|MHO|SDOH|BH|PHQ|GAD|AI|CBT|APP|RN|PCP|SW|LCSW|Medi-Cal|Medicare|Sutter|SutterSelect|Sync|MSSP|VTA|CalFresh|Extra|Help|Savings|I)$/;
+const lower = s => String(s).replace(/[A-Za-z][\w-]*/g, w => KEEP.test(w) ? w : w.toLowerCase());
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const PROSE = {'Needs rides to medical appointments':'need for rides to medical appointments', 'Needs rides to cardiac rehab':'need for rides to cardiac rehab',
+  'Relies on family or friends':'reliance on family or friends for transportation', 'Unable to shop or cook':'difficulty shopping or cooking',
+  'Needs home-delivered meals':'need for home-delivered meals', 'Low-sodium diet support':'need for low-sodium diet support',
+  'Limited phone or internet':'limited phone or internet access', 'Needs help with MHO or app':'difficulty using MHO or the app',
+  'May qualify for Extra Help / Medicare Savings':'possible eligibility for Extra Help / Medicare Savings Programs', 'At risk of losing housing':'risk of losing housing'};
+const prose = x => PROSE[x] || lower(x);
+const SRC = {'SW Outreach List':' as part of SW outreach', 'Patient / Caregiver Request':' at patient/caregiver request', 'MHO SDOH Check-In':' following MHO SDOH check-in', 'Customer Service':' following referral from customer service', 'Epic Task (.syncswadhoc)':' following Epic task referral (.syncswadhoc)'};
+const list = a => a.length < 2 ? (a[0] || '') : a.length === 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
+const phoneOf = r => ((r.phone || '').match(/\d{3}-\d{3}-\d{4}(, option \d)?|^211$|^988$/) || [''])[0];
+const withPhone = r => phoneOf(r) ? `${r.name} (${phoneOf(r)})` : r.name;
+const purpose = r => lower((r.label || r.need).split(' – ')[0].replace(/ \(.*\)/, ''));
+const mins = () => S.start ? Math.max(1, Math.round(((S.end || Date.now()) - S.start) / 60000)) : 0;
+const acted = x => Object.entries(S.acts).filter(([, a]) => a.includes(x)).map(([id]) => allById[id]).filter(Boolean);
+const uniq = a => a.filter((r, i) => a.findIndex(x => x.id === r.id) === i);
+// per-call wording: the same call keeps the same wording; Reword or New Call changes it
+const hash = t => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const pick = (key, arr) => arr[hash(S.seed + key) % arr.length];
+const fill = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => o[k] ?? m);
+
+const SIG = ['', 'Catherine Heaney', 'Licensed Clinical Social Worker', 'Sutter Sync Heart Health Program', 'Care Team: 855-320-5200'];
+
+function telehealth() {
+  const m = sel('modal') ? lower(sel('modal')) : '{phone/video:197807}';
+  return ['Telehealth Visit Consent:',
+    `The patient has given verbal or written consent for delivery of health care, via telehealth through a ${m} appointment.`,
+    "Patient was using real-time Telehealth tools between my location and the patient's location which is confirmed to be in California. Prior to discussing medical issues, the patient provided informed verbal consent to perform this consultation using Telehealth tools, and all questions about the Telehealth interaction were answered.",
+    '•\tPatient states permanent address at time of appointment is: @ADDRESSFULL1@',
+    '•\tPatient confirmed date of birth and the phone number where they can be reached in case they are disconnected: @HOMEPHONE@'];
+}
+const reasonText = () => many('reason').length ? cap(list(many('reason').map(lower))) + '.' : '{CHSYNC SW reason for encounter:227464}';
+const prioText = () => many('prio').length ? `${Who() === 'Caregiver' ? 'Caregiver' : 'Patient'} prioritized ${list(many('prio').map(lower))}.` : '{PATIENT PRIORITIES SYNC:226833}';
+
+function findings() {
+  const f = [...many('fin'), ...many('food'), ...many('trans'), ...many('dig')].filter(x => !/^No concerns|^Independent$/.test(x)).map(prose);
+  if (sel('house') && sel('house') !== 'Stable') f.push(prose(sel('house')));
+  return f;
+}
+function opener() {
+  const src = sel('src');
+  const ctx = !src ? '' : SRC[src] || pick('ctx', [` following referral from ${lower(src)}`, ` after referral from ${lower(src)}`, ` in response to referral from ${lower(src)}`]);
+  const how = sel('modal') === 'Video' ? 'video' : 'phone';
+  return fill(pick('open', ['Writer spoke with {w} by {m}{c}.', 'LCSW connected with {w} by {m}{c}.', 'Writer completed a {m} visit with {w}{c}.', 'LCSW met with {w} by {m}{c}.']), {w: who(), m: how, c: ctx});
+}
+function assessProse() {
+  const P = [opener()];
+  const f = findings();
+  if (f.length) P.push(fill(pick('rep', ['{W} reports {x}.', '{W} describes {x}.', '{W} endorses {x}.', 'Concerns identified include {x}.']), {W: Who(), x: list(f)}));
+  const none = [...many('fin'), ...many('food'), ...many('dig')].some(x => /^No concerns/.test(x)) || many('trans').includes('Independent');
+  if (none && !f.length) P.push(pick('none', ['No resource barriers identified at this time.', `${Who()} denies current resource barriers.`, 'No unmet resource needs reported.']));
+  const live = [sel('live') && lower(sel('live')), sel('house') === 'Stable' && 'housing is stable'].filter(Boolean);
+  if (live.length) P.push(`${pick('livep', ['Patient', 'Patient', 'Pt'])} ${list(live)}.`.replace('Pt lives', 'Patient lives').replace(/^Patient housing/, 'Housing'));
+  const cg = [];
+  if (sel('cg') === 'Yes') cg.push(pick('cgy', ['caregiver identified', 'has an identified caregiver']));
+  if (sel('cg') === 'No') cg.push(pick('cgn', ['no identified caregiver', 'no caregiver identified']));
+  if (sel('strain')) cg.push(sel('strain') === 'None reported' ? 'no caregiver strain reported' : `${lower(sel('strain'))} caregiver strain`);
+  if (sel('ec')) cg.push(`emergency contact ${lower(sel('ec'))}`);
+  if (sel('consentcg')) cg.push(`consent to contact caregiver: ${lower(sel('consentcg'))}`);
+  if (cg.length) P.push(`Caregiver: ${list(cg)}.`);
+  const bh = [];
+  if (sel('si') === 'Denied') bh.push(pick('si', ['Patient denies SI.', 'Patient denied SI when screened.', 'SI screened and denied.']));
+  if (sel('si') === 'Endorsed') bh.push('Patient endorses SI; escalation pathway followed (see Intervention).');
+  const sc = [$('#phq').value !== '' && `PHQ-9 ${$('#phq').value}`, $('#gad').value !== '' && `GAD-7 ${$('#gad').value}`].filter(Boolean);
+  if (sc.length) bh.push(`${sc.join(', ').replace(/(PHQ-9|GAD-7) /g, '$1: ')}.`);
+  if (sel('bhp')) bh.push(`${sel('bhp').replace('Has BH provider', 'Established with BH provider').replace('No BH provider', 'No current BH provider').replace('Requests counseling referral', 'Requests counseling referral')}.`);
+  if (sel('iso') === 'Reports loneliness or isolation') bh.push(pick('iso', [`${Who()} reports loneliness/isolation.`, 'Endorses feeling isolated.', `${Who()} describes limited social contact.`]));
+  if (sel('iso') === 'Denies isolation') bh.push('Denies isolation.');
+  if (many('sup').length) bh.push(`Supports: ${list(many('sup').map(lower))}.`);
+  if (sel('cbt')) bh.push(`AI-CBT (MHO): ${lower(sel('cbt'))}.`);
+  if (bh.length) P.push(bh.join(' '));
+  const extra = $('#narr').value.trim();
+  if (extra) P.push(extra);
+  return P;
+}
+function interventions() {
+  const iv = [];
+  many('escact').forEach(x => iv.push(`Safety: ${lower(x)}.`));
+  acted('Referral Placed').forEach(r => iv.push(fill(pick('ref' + r.id, ['Writer placed referral to {r} for {n}.', 'LCSW submitted referral to {r} to address {n}.', 'Referral initiated with {r} for {n}.']), {r: withPhone(r), n: purpose(r)})));
+  acted('Warm Call Done').forEach(r => iv.push(fill(pick('warm' + r.id, ['Writer facilitated a 3-way call with {w} and {r}.', 'LCSW completed a warm handoff to {r} via 3-way call.', 'Warm 3-way call completed with {r}.']), {w: who(), r: withPhone(r)})));
+  const info = acted('Info Given').filter(r => !acted('Referral Placed').includes(r));
+  if (info.length) iv.push(fill(pick('info', ['Writer provided contact information for {x}.', 'Reviewed {x} with {w}, including how to connect.', 'Provided resource information: {x}.']), {x: list(info.map(withPhone)), w: who()}));
+  const mho = acted('Sent via MHO');
+  if (mho.length) iv.push(fill(pick('mho', ['Resources sent via MHO: {x}.', 'Writer sent the following resources to patient via MHO: {x}.', 'MHO message sent with information for {x}.']), {x: mho.map(r => r.name).join('; ')}));
+  acted('Declined').forEach(r => iv.push(`${Who()} declined ${r.name} at this time.`));
+  many('internal').forEach(x => iv.push(fill(pick('int' + x, ['Internal referral to {x}.', 'Routed to {x}.', 'Referred internally to {x}.']), {x})));
+  if ($('#consent').checked) iv.push(pick('consent', [`${Who()} gave verbal consent to referrals and to sharing necessary information with receiving programs.`, `Verbal consent obtained from ${who()} for referrals and related information sharing.`, `${Who()} agreed to referrals and verbally consented to information sharing.`]));
+  if ($('#tb').checked) {
+    const items = [...new Set([...acted('Referral Placed'), ...acted('Warm Call Done'), ...info, ...mho].map(r => r.name))];
+    const x = items.length ? 'next steps for ' + list(items) : 'the plan of care';
+    iv.push(fill(pick('tb', ['Writer completed teach-back with {w}, reviewing {x}. {W} verbalized understanding of all items.', 'Teach-back completed regarding {x}; {w} accurately restated next steps.', '{W} verbalized understanding of {x} via teach-back.']), {w: who(), W: Who(), x}));
+  }
+  const other = $('#other').value.trim();
+  if (other) iv.push(other);
+  return iv;
+}
+function lcswPlan() {
+  const fu = sel('fu'), a = [];
+  const conf = acted('Referral Placed').map(r => r.name);
+  if (conf.length) a.push(`confirm ${list(conf)} received the referral`);
+  if (fu === 'No SW follow-up needed') a.push(pick('close', ['close SW episode; care team may re-refer via Epic task', 'no further SW follow-up planned; care team may re-refer via Epic task']));
+  else if (fu) a.push(pick('fu', [`follow up by phone in ${fu}`, `follow up with ${who()} in ${fu}`, `reassess barriers by phone in ${fu}`]));
+  return a;
+}
+function patientPlan() {
+  const placed = acted('Referral Placed'), dec = acted('Declined');
+  return uniq([...acted('Info Given'), ...acted('Sent via MHO')]).filter(r => !placed.includes(r) && !dec.includes(r))
+    .map(r => r.ref === 'form' ? `${Who()} to apply with ${withPhone(r)}; provider certification form required.` : `${Who()} to contact ${withPhone(r)}.`);
+}
+function teamLines() {
+  const t = [`Task routed if needed: ${sel('task') ? sel('task') : '{YES**/NO:60}'}`];
+  if (sel('notify') && sel('notify') !== 'Not applicable') t.push(`Referring clinician notified via ${lower(sel('notify'))}.`);
+  if (many('internal').length) t.push(`Handoff to ${list(many('internal').map(x => x.replace(/ \(.*\)/, '')))}.`);
+  return t;
+}
+
+function unreachable(title) {
+  const L = ['Specialized Heart Monitoring and Care', title, '', `Reason for encounter: ${reasonText()}`, '', 'INTERVENTION'];
+  L.push(pick('ur', ['Writer attempted telephone outreach to patient; no answer.', 'LCSW called patient; call not answered.', 'Outreach call placed to patient; unable to reach.']));
+  if (sel('vm')) L.push(sel('vm').startsWith('Voicemail') ? 'HIPAA-compliant voicemail left with Care Team callback number 855-320-5200.' : sel('vm').startsWith('No voicemail') ? 'Unable to leave voicemail.' : 'MHO message sent requesting callback.');
+  L.push('', 'PLAN', `LCSW to attempt outreach again in ${sel('fu') && sel('fu') !== 'No SW follow-up needed' ? sel('fu') : '2 business days'}.`, '', 'TEAM COORDINATION', ...teamLines(), ...SIG);
+  return L.join('\n');
+}
+
+function note(kind) {
+  const title = kind === 'assess' ? 'Social Work Assessment' : 'Social Work Progress Note';
+  if (sel('who') === 'Unable to Reach') return unreachable(title);
+  const L = ['Specialized Heart Monitoring and Care', title, ''];
+  if (sel('who') === 'Caregiver') L.push(`Telephone contact with patient's caregiver; patient not present.${$('#interp').value ? ` ${$('#interp').value} interpreter used.` : ''}`);
+  else { L.push(...telehealth()); if ($('#interp').value) L.push(`${$('#interp').value} interpreter used for the visit.`); }
+  if (mins()) L.push(`Visit length: ${mins()} minute${mins() > 1 ? 's' : ''}.`);
+  L.push('', `Reason for encounter: ${reasonText()}`, '', `Patient-identified priorities: ${prioText()}`);
+  const iv = interventions(), lp = lcswPlan(), pp = patientPlan();
+
+  if (kind === 'assess') {
+    const ctx = [sel('src') && `Referral source: ${sel('src')}.`, (sel('plan') || sel('mc') || $('#county').value) && `Coverage/location: ${[sel('plan'), sel('mc') && 'Medi-Cal: ' + sel('mc'), $('#county').value && $('#county').value + ' County'].filter(Boolean).join('; ')}.`].filter(Boolean);
+    if (ctx.length) L.push('', ...ctx);
+    const ra = [];
+    if (many('fin').length) ra.push(`Financial/insurance: ${list(many('fin').map(prose))}.`);
+    if (sel('live') || sel('house')) ra.push(`Living situation: ${[sel('live') && lower(sel('live')), sel('house') && 'housing ' + lower(sel('house'))].filter(Boolean).join('; ')}.`);
+    if (many('trans').length) ra.push(`Transportation: ${list(many('trans').map(prose))}.`);
+    if (many('food').length) ra.push(`Food access: ${list(many('food').map(prose))}.`);
+    if (many('dig').length) ra.push(`Digital/communication: ${list(many('dig').map(prose))}.`);
+    L.push('', 'RESOURCE ASSESSMENT', ...(ra.length ? ra : ['***']));
+    const ca = [sel('cg') && `Caregiver identified: ${sel('cg')}.`, sel('strain') && `Caregiver strain: ${sel('strain')}.`, sel('ec') && `Emergency contact: ${sel('ec')}.`, sel('consentcg') && `Consent to contact caregiver: ${sel('consentcg')}.`].filter(Boolean);
+    L.push('', 'CAREGIVER ASSESSMENT', ...(ca.length ? ca : ['***']));
+    const sc = [$('#phq').value !== '' && `PHQ-9 ${$('#phq').value}`, $('#gad').value !== '' && `GAD-7 ${$('#gad').value}`].filter(Boolean);
+    const bh = [sel('bhp') && `BH provider/supports: ${sel('bhp')}${many('sup').length ? '; supports: ' + list(many('sup').map(lower)) : ''}.`, sel('iso') && `Isolation: ${sel('iso')}.`, sel('si') && `SI: ${sel('si')}.`, sc.length && `Scores: ${sc.join('; ')}.`, sel('cbt') && `AI-CBT (MHO): ${sel('cbt')}.`].filter(Boolean);
+    L.push('', 'BEHAVIORAL HEALTH PATHWAY REVIEW', ...(bh.length ? bh : ['***']));
+    const ap = [opener(), ...(findings().length ? [fill(pick('rep', ['{W} reports {x}.', '{W} describes {x}.', 'Concerns identified include {x}.']), {W: Who(), x: list(findings())})] : []), $('#narr').value.trim()].filter(Boolean);
+    L.push('', 'ASSESSMENT', ap.join(' '));
+    L.push('', 'INTERVENTION', ...(iv.length ? iv.map(x => '- ' + x) : ['***']));
+    const pl = [...lp.map(x => 'LCSW to ' + x + '.'), ...pp, 'Patient to continue Sutter Sync Heart Health Program monitoring.'];
+    L.push('', 'PLAN', ...pl.map((x, i) => `${i + 1}. ${x}`));
+  } else {
+    L.push('', 'ASSESSMENT', assessProse().join(' '));
+    L.push('', 'INTERVENTION', ...(iv.length ? iv : ['***']));
+    L.push('', 'PLAN', lp.length ? `LCSW to ${list(lp)}.` : 'LCSW to {chsyncswnextsteps:227226}', ...pp);
+  }
+  L.push('', 'TEAM COORDINATION', ...teamLines(), ...SIG);
+  return L.join('\n');
+}
+
+function message() {
+  const rs = acted('Sent via MHO');
+  if (!rs.length) return 'Mark resources "Sent via MHO" in step 3 to build the patient message.';
+  const mc = ({Yes:'yes', No:'no', Unsure:'unsure'})[sel('mc')] || 'unsure';
+  const open = (D.opening || '').replace('{res}', rs.length > 1 ? 'resources' : 'resource').replace('{it}', rs.length > 1 ? 'them' : 'it');
+  const body = rs.map(r => `${r.name}\n${(r.summaryByMedi && r.summaryByMedi[mc]) || r.summary}`).join('\n\n');
+  return `${open}${body}\n\n${D.closing || ''}`;
+}
+
+// ---------- PHI guard ----------
+const PHI = [
+  [/\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/, 'a date (possible date of birth)'],
+  [/\b\d{7,}\b/, 'a long number (possible MRN)'],
+  [/[\w.+-]+@[\w-]+\.[\w.]+/, 'an email address'],
+  [/\b\d{1,5}\s+\w+(\s\w+)?\s+(St|Street|Ave|Avenue|Rd|Road|Blvd|Dr|Drive|Ln|Lane|Way|Ct|Court|Pl)\b/i, 'a street address'],
+  [/\b(Mr|Mrs|Ms|Miss|Dr)\.?\s+[A-Z][a-z]+/, 'a name with a title'],
+  [/\b(MRN|DOB|SSN|date of birth)\b/i, 'an identifier label']
+];
+function phiCheck() {
+  const known = new Set([...D.county, ...D.state].map(r => r.phone));
+  const txt = [$('#narr').value, $('#other').value].join('\n');
+  const hits = PHI.filter(([re]) => re.test(txt)).map(([, m]) => m);
+  const phones = (txt.match(/\b\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/g) || []).filter(p => ![...known].some(k => (k || '').includes(p)));
+  if (phones.length) hits.push('a phone number that is not a resource line');
+  const w = $('#phiWarn');
+  w.hidden = !hits.length;
+  w.textContent = hits.length ? `Possible PHI in your typed text: ${list(hits)}. Remove it before copying.` : '';
+}
+
+// ---------- render ----------
+function render() {
+  for (const b of $$('.chip[data-k]')) {
+    const k = b.dataset.k, v = b.dataset.v;
+    b.setAttribute('aria-pressed', b.dataset.t === 'one' ? sel(k) === v : many(k).includes(v));
+  }
+  const phq = +$('#phq').value;
+  $('#esc').hidden = !(sel('si') === 'Endorsed' || ($('#phq').value !== '' && phq >= 20));
+  drawNeeds(); drawList();
+  $('#vmRow').hidden = sel('who') !== 'Unable to Reach';
+  phiCheck();
+  $('#out').textContent = S.tab === 'msg' ? message() : note(S.tab);
+  $('#copy').textContent = ({note:'Copy Progress Note', assess:'Copy Assessment', msg:'Copy MHO Message'})[S.tab];
+  $('#tabNote').setAttribute('aria-selected', S.tab === 'note');
+  $('#tabAssess').setAttribute('aria-selected', S.tab === 'assess');
+  $('#tabMsg').setAttribute('aria-selected', S.tab === 'msg');
+  $('#reword').hidden = S.tab === 'msg';
+}
+
+function copyText(t, ok) {
+  const done = () => { $('#copied').textContent = ok; setTimeout(() => $('#copied').textContent = '', 2500); };
+  navigator.clipboard?.writeText(t).then(done).catch(() => {
+    const r = document.createRange(); r.selectNodeContents($('#out')); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    $('#copied').textContent = 'Selected: press Ctrl+C (Cmd+C on Mac) to copy';
+  }) ?? (() => { $('#copied').textContent = 'Select the text and copy it'; })();
+}
+
+$('#copy').addEventListener('click', () => copyText($('#out').textContent, ({note:'Progress note copied', assess:'Assessment copied', msg:'Message copied'})[S.tab]));
+$('#tabAssess').addEventListener('click', () => { S.tab = 'assess'; render(); });
+$('#reword').addEventListener('click', () => { S.seed = String(Math.random()); render(); $('#copied').textContent = 'Reworded'; });
+$('#tabNote').addEventListener('click', () => { S.tab = 'note'; render(); });
+$('#tabMsg').addEventListener('click', () => { S.tab = 'msg'; render(); });
+['#county', '#interp', '#consent', '#tb', '#phq', '#gad', '#other', '#narr'].forEach(s => $(s).addEventListener('input', render));
+
+// timer
+let tick;
+const showTime = () => { const s = S.start ? Math.floor(((S.end || Date.now()) - S.start) / 1000) : 0; $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+$('#tStart').addEventListener('click', () => {
+  if (!S.start || S.end) { S.start = Date.now(); S.end = 0; $('#tStart').textContent = 'End Call'; $('#tStart').classList.add('on'); clearInterval(tick); tick = setInterval(showTime, 1000); }
+  else { S.end = Date.now(); $('#tStart').textContent = 'Start Call'; $('#tStart').classList.remove('on'); clearInterval(tick); }
+  showTime(); render();
+});
+
+// reset (two-step, no browser dialogs)
+let armed = 0;
+$('#reset').addEventListener('click', () => {
+  if (Date.now() - armed > 4000) { armed = Date.now(); $('#reset').textContent = 'Tap Again to Clear'; setTimeout(() => $('#reset').textContent = 'New Call', 4000); return; }
+  const c = $('#county').value;
+  S = fresh(); clearInterval(tick);
+  ['#interp', '#phq', '#gad', '#narr', '#other'].forEach(s => $(s).value = '');
+  ['#consent', '#tb'].forEach(s => $(s).checked = false);
+  $('#county').value = c; $('#tStart').textContent = 'Start Call'; $('#tStart').classList.remove('on');
+  $('#reset').textContent = 'New Call'; armed = 0; showTime(); render(); scrollTo(0, 0);
+});
+
+render();
+window.__nav = { get S() { return S; }, note, message, resources, activeNeeds, D, sel, many };
+}
+</script>
+</body>
+</html>
