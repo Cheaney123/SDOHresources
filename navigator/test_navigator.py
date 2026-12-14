@@ -15,9 +15,9 @@ async () => {
     click('said', s);
     const cards = document.querySelectorAll('#list .card');
     for (const card of [...cards].slice(0, 2)) for (const a of ['Referral Placed','Info Given','Sent via MHO']) card.querySelector(`[data-act="${a}"]`).click();
-    for (const t of ['note','assess']) { const x = N.note(t); n++;
+    for (const t of ['note']) { const x = N.note(); n++;
       if (/undefined|null|NaN|\[object/.test(x)) errs.push(`bad text ${c}|${s}|${t}`);
-      for (const h of ['Specialized Heart Monitoring and Care','Reason for encounter:','ASSESSMENT','INTERVENTION','PLAN','TEAM COORDINATION','Care Team: 855-320-5200']) if (!x.includes(h)) errs.push(`missing ${h} ${c}|${s}|${t}`);
+      for (const h of ['ASSESSMENT','INTERVENTION']) if (!x.includes(h)) errs.push(`missing ${h} ${c}|${s}|${t}`);
     }
     const m = N.message(); if (/undefined|null|NaN/.test(m)) errs.push(`bad msg ${c}|${s}`);
     if (!cards.length && !/All Resources/.test($('#list').textContent)) errs.push(`no cards or hint ${c}|${s}`);
