@@ -62,11 +62,18 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://eastbayparatransit.org"
+    "https://eastbayparatransit.org",
+    "ADA eligibility application (PDF): https://eastbayparatransit.org/wp-content/uploads/2026/06/ADAEligibilityApplicationLongFormENGJUN2026.pdf",
+    "Eligibility steps: https://eastbayparatransit.org/eligibility/"
    ],
    "summary": "Call 510-287-5000 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Send the ADA Eligibility Application (PDF), or email Certification.EastBayPT@transdev.com for a DocuSign version. Call 510-287-5000, option 5, to schedule the required in-person interview.",
+   "refForm": [
+    "ADA eligibility application (PDF): https://eastbayparatransit.org/wp-content/uploads/2026/06/ADAEligibilityApplicationLongFormENGJUN2026.pdf",
+    "Eligibility steps: https://eastbayparatransit.org/eligibility/"
+   ]
   },
   {
    "id": "c5",
@@ -228,11 +235,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "How to apply: https://openhand.org/get-meals/how-apply"
+    "How to apply: https://openhand.org/get-meals/how-apply",
+    "Alameda Alliance referral form (PDF): https://www.openhand.org/sites/openhand.org/files/AAH-CS_POH_Referral%20%281%29_0.pdf"
    ],
    "summary": "If you have Medi-Cal through Alameda Alliance for Health, you may qualify for healthy meals and groceries made for heart conditions, delivered by Project Open Hand. Your care team can send the referral through your health plan. Questions? Call Project Open Hand at 510-622-0221.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Alameda Alliance members: a licensed medical provider completes the Alameda Alliance Community Supports referral form and sends it by secure email to the plan, with documentation from the last 6 months. Confirm the plan accepts an LCSW referral.",
+   "refForm": [
+    "Alameda Alliance referral form (PDF): https://www.openhand.org/sites/openhand.org/files/AAH-CS_POH_Referral%20%281%29_0.pdf"
+   ]
   },
   {
    "id": "c12",
@@ -295,11 +307,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://amadortransit.com"
+    "https://amadortransit.com",
+    "Certification application (PDF): https://amadortransit.com/wp-content/uploads/2023/08/DAR-Application-NEW2023.pdf"
    ],
    "summary": "Call 209-267-9395 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Send the ADA Paratransit Certification Application, or apply by phone (Amador Transit faxes the form to the patient's provider). Return it with the professional verification. 209-267-9395.",
+   "refForm": [
+    "Certification application (PDF): https://amadortransit.com/wp-content/uploads/2023/08/DAR-Application-NEW2023.pdf"
+   ]
   },
   {
    "id": "c15",
@@ -484,11 +501,16 @@
    "flag": null,
    "links": [
     "https://www.waytogocc.com",
-    "https://countyconnection.com/paratransit"
+    "https://countyconnection.com/paratransit",
+    "Way to Go contact form: https://waytogocc.com/contact"
    ],
    "summary": "Call 855-234-7433. They will help you find the shared-ride van service for your city and apply. This is for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-12-14"
+   "updated": "2026-12-14",
+   "refHow": "Call the Way to Go helpline (855-234-7433 or 925-284-6109) to match the patient to the right paratransit program for their city, or use the online contact form.",
+   "refForm": [
+    "Way to Go contact form: https://waytogocc.com/contact"
+   ]
   },
   {
    "id": "c23",
@@ -654,7 +676,11 @@
    ],
    "summary": "Call Contra Costa Health Plan 877-661-6230 to see if you qualify. They provide healthy meals and groceries made for health conditions like heart disease or diabetes. Who qualifies depends on your diagnosis and health plan, and your care team can send a referral.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-11-22",
+   "refForm": [
+    "CCHP meals referral form (PDF): https://www.cchealth.org/home/showpublisheddocument/32259/639126368135470000"
+   ],
+   "refHow": "CCHP members: provider submits the CCHP Community Supports medically tailored meals referral (CCHPCalAIMReferrals@cchealth.org or the CCHP provider portal)."
   },
   {
    "id": "c30",
@@ -721,7 +747,9 @@
    ],
    "summary": "Call 707-308-7433 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call 707-308-7433 at least one day ahead to reserve.",
+   "refForm": []
   },
   {
    "id": "c33",
@@ -932,7 +960,9 @@
    ],
    "summary": "Call 530-642-5383 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call El Dorado Transit at 530-642-5383 to register (age 60+ or disability). No online form found.",
+   "refForm": []
   },
   {
    "id": "c42",
@@ -1138,11 +1168,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://laketransit.org"
+    "https://laketransit.org",
+    "ADA services: https://laketransit.org/ada-services/"
    ],
    "summary": "Call 707-263-3334 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Reservations: 707-263-3334. ADA certification details are on the ADA Services page.",
+   "refForm": [
+    "ADA services: https://laketransit.org/ada-services/"
+   ]
   },
   {
    "id": "c51",
@@ -1330,7 +1365,11 @@
    ],
    "summary": "Call 415-454-0902 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Start with the online Marin Access Intake Form (linked on the Marin Access page). Travel Navigators: 415-454-0902 or travelnavigator@marinaccess.org.",
+   "refForm": [
+    "Marin Access intake: https://marintransit.gov/marin-access"
+   ]
   },
   {
    "id": "c59",
@@ -1474,7 +1513,11 @@
    ],
    "summary": "Call 707-829-5833, ext. 201 (Spanish: ext. 203), to see if you qualify. They deliver free, healthy meals made for your health condition. Who qualifies depends on your diagnosis and health plan, and your care team can send a referral.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-21"
+   "updated": "2026-12-14",
+   "refHow": "Complete the Ceres Medical Referral Form and email clientcareteam@ceresproject.org or fax (HIPAA) 707-324-3828. The care team calls within 48 hours; meals start within 2 weeks if eligible (qualifying diagnoses include heart disease).",
+   "refForm": [
+    "Ceres medical referral form (PDF): https://www.ceresproject.org/s/Ceres-Medical-Referral-Form-Fillable.pdf"
+   ]
   },
   {
    "id": "c65",
@@ -1536,10 +1579,16 @@
    "source": "Merced The Bus paratransit notice (Sep 2026) and BenefitsCheckUp listing",
    "verified": "2026-11-20",
    "flag": "Agency page not opened directly; 209-723-3100 role not confirmed",
-   "links": [],
+   "links": [
+    "ADAride online application: https://www.adaride.com"
+   ],
    "summary": "Call ADAride at 877-232-7433 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Apply online at ADAride with a health care verification form; ADAride 877-232-7433 (M–F 8–4).",
+   "refForm": [
+    "ADAride online application: https://www.adaride.com"
+   ]
   },
   {
    "id": "c68",
@@ -1723,11 +1772,16 @@
    "verified": "2026-11-20",
    "flag": "Listed from secondary sources; confirm details with the agency.",
    "links": [
-    "https://www.nevadacountyconnects.com"
+    "https://www.nevadacountyconnects.com",
+    "ADA application, fillable (PDF): https://www.nevadacountyconnects.com/DocumentCenter/View/54840"
    ],
    "summary": "Call 530-271-7433 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Send the ADA application (fillable PDF). Questions: Nevada County Transit 530-477-0103; reservations Nevada County Now 530-271-7433.",
+   "refForm": [
+    "ADA application, fillable (PDF): https://www.nevadacountyconnects.com/DocumentCenter/View/54840"
+   ]
   },
   {
    "id": "c76",
@@ -1911,11 +1965,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://placercountytransit.com/dial-a-ride"
+    "https://placercountytransit.com/dial-a-ride",
+    "Online ADA application: https://my.sparelabs.com/pra"
    ],
    "summary": "Call 916-745-7560 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Submit the online ADA application (Spare Eligibility). Questions: 530-745-7570. Dial-A-Ride reservations: 916-745-7560, at least a day ahead.",
+   "refForm": [
+    "Online ADA application: https://my.sparelabs.com/pra"
+   ]
   },
   {
    "id": "c84",
@@ -2099,11 +2158,18 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://sacrt.com/sacrt-go-paratransit-service"
+    "https://sacrt.com/sacrt-go-paratransit-service",
+    "Online ADA application: https://www.sacrt.com/application-for-ada-paratransit-eligibility/",
+    "Professional Verification Form and steps: https://www.sacrt.com/accessible-services/"
    ],
    "summary": "Call 916-321-2877 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Have the patient's physician or other professional complete the Professional Verification Form, then submit the online application with it uploaded. Help: Accessible Services 916-557-4685.",
+   "refForm": [
+    "Online ADA application: https://www.sacrt.com/application-for-ada-paratransit-eligibility/",
+    "Professional Verification Form and steps: https://www.sacrt.com/accessible-services/"
+   ]
   },
   {
    "id": "c92",
@@ -2247,7 +2313,9 @@
    ],
    "summary": "Call Meals on Wheels Sacramento County at 916-444-9533 to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call 916-444-9533 (M–F 8–3:30) for the phone screening; a case manager then schedules a home visit. Waitlist likely. No online form.",
+   "refForm": []
   },
   {
    "id": "c98",
@@ -2287,11 +2355,18 @@
    "verified": "2026-11-24",
    "flag": null,
    "links": [
-    "https://accsv.org"
+    "https://accsv.org",
+    "Rider form, non-assisted (PDF): https://www.accsv.org/wp-content/uploads/2024/11/Rider-Intake-Form-Non-Assisted-Riders-10.24.pdf",
+    "Rider form, assisted or private ride (PDF): https://www.accsv.org/wp-content/uploads/2024/11/Rider-Intake-Form-Private-Rides-or-Assisted-Riders-10.24.pdf"
    ],
    "summary": "Call 916-393-7433 to sign up. They offer rides for older adults to medical appointments, shopping and errands.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-24"
+   "updated": "2026-12-14",
+   "refHow": "Complete the Rider Information Form (Non-Assisted, or Assisted/Private) and fax it to 916-393-9128 or email rides@accsv.org. Questions: 916-393-7433.",
+   "refForm": [
+    "Rider form, non-assisted (PDF): https://www.accsv.org/wp-content/uploads/2024/11/Rider-Intake-Form-Non-Assisted-Riders-10.24.pdf",
+    "Rider form, assisted or private ride (PDF): https://www.accsv.org/wp-content/uploads/2024/11/Rider-Intake-Form-Private-Rides-or-Assisted-Riders-10.24.pdf"
+   ]
   },
   {
    "id": "c100",
@@ -2377,11 +2452,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://sfmta.com/paratransit"
+    "https://sfmta.com/paratransit",
+    "ADA paratransit application: https://www.sfmta.com/reports/applications-ada-paratransit-service"
    ],
    "summary": "Call 415-351-7000 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Send the ADA paratransit application; eligibility questions go to the Mobility Management Center, 415-351-7053 (M–F 9–4:45).",
+   "refForm": [
+    "ADA paratransit application: https://www.sfmta.com/reports/applications-ada-paratransit-service"
+   ]
   },
   {
    "id": "c104",
@@ -2592,7 +2672,9 @@
    ],
    "summary": "Call 415-750-4111 to talk with a care coordinator. They can help you plan and arrange care at home, rides and adult day programs.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call IOA Connect at 415-750-4111 (8–5). IOA's online professional referral form is listed as coming soon. Main office fax: 415-750-5338.",
+   "refForm": []
   },
   {
    "id": "c114",
@@ -2672,21 +2754,26 @@
    "who": "San Francisco residents with heart failure (NYHA class on form), COPD, CAD, type 2 diabetes (A1C 7.0+), ESRD, HIV/AIDS or recent major surgery. Any insurance.",
    "how": "Not on Medi-Cal (Medicare Advantage, SutterSelect, etc.): Wellness Program. A licensed provider (MD, NP, PA, RN, LCSW, RD) completes and signs the SF Wellness application and sends it to Project Open Hand; Client Services confirms eligibility. Recertify every 6 months. Medi-Cal (SF Health Plan or Anthem Blue Cross): refer through the plan's Community Supports medically tailored meals form, naming Project Open Hand.",
    "web": "openhand.org/get-meals/how-apply",
-   "notes": "Free. Senior community meals (60+): 415-447-2335. Main line 415-447-2300. Alameda and Contra Costa: heart failure qualifies through Medi-Cal only.",
+   "notes": "Free. Senior community meals (60+): 415-447-2335. Main line 415-447-2300. Alameda and Contra Costa: heart failure qualifies through Medi-Cal only. As of Dec 2026 the SF Wellness Program takes new referrals only after recent major surgery (within 30 days of discharge).",
    "source": "openhand.org – How to Apply; SF Wellness Program application (July 2026)",
    "verified": "2026-11-23",
    "flag": null,
    "links": [
-    "[How to apply](https://openhand.org/get-meals/how-apply)"
+    "[How to apply](https://openhand.org/get-meals/how-apply)",
+    "SF Wellness application (PDF): https://www.openhand.org/sites/openhand.org/files/NEW%20CLIENT%20-%20Wellness%20Program%20Application%20-%20SF.pdf"
    ],
    "summary": "Your care team can refer you to Project Open Hand. Project Open Hand delivers free healthy meals and groceries made for heart conditions. Questions? Call Project Open Hand at 415-447-2326.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-23",
+   "updated": "2026-12-14",
    "summaryByMedi": {
     "no": "Your care team can refer you to Project Open Hand's Wellness Program. Project Open Hand delivers free healthy meals and groceries made for heart conditions. You'll need to renew every 6 months. Questions? Call Project Open Hand at 415-447-2326.",
     "yes": "With Medi-Cal through San Francisco Health Plan or Anthem Blue Cross, your care team can refer you through your health plan. Project Open Hand delivers free healthy meals and groceries made for heart conditions. Questions? Call Project Open Hand at 415-447-2326.",
     "unsure": "Your care team can refer you to Project Open Hand. Project Open Hand delivers free healthy meals and groceries made for heart conditions. Questions? Call Project Open Hand at 415-447-2326."
-   }
+   },
+   "refHow": "Wellness Program is not taking new referrals except after recent major surgery (within 30 days of discharge). A licensed provider (LCSW included) completes the SF Wellness application; verbal patient consent is acceptable. Send by secure email or fax (on the form) with the discharge summary.",
+   "refForm": [
+    "SF Wellness application (PDF): https://www.openhand.org/sites/openhand.org/files/NEW%20CLIENT%20-%20Wellness%20Program%20Application%20-%20SF.pdf"
+   ]
   },
   {
    "id": "c118",
@@ -2798,7 +2885,9 @@
    ],
    "summary": "Call 209-242-9965 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call 209-242-9965 to schedule the required in-person interview; RTD gives a free ride to the interview if needed. No online application.",
+   "refForm": []
   },
   {
    "id": "c123",
@@ -2982,11 +3071,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://samtrans.com/accessibility/paratransit"
+    "https://samtrans.com/accessibility/paratransit",
+    "Redi-Wheels application: https://www.samtrans.com/media/34041"
    ],
    "summary": "Call 650-366-4856 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Send the Paratransit Application, or call 650-366-4856 to apply.",
+   "refForm": [
+    "Redi-Wheels application: https://www.samtrans.com/media/34041"
+   ]
   },
   {
    "id": "c131",
@@ -3236,11 +3330,16 @@
    "verified": "2026-11-20",
    "flag": "Partial county",
    "links": [
-    "https://easylift.org"
+    "https://easylift.org",
+    "New passenger application: https://www.easylift.org/dial-a-ride/new-passenger-application/"
    ],
    "summary": "Call 805-681-1181 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Submit the New Passenger Application online, or call 805-681-1181.",
+   "refForm": [
+    "New passenger application: https://www.easylift.org/dial-a-ride/new-passenger-application/"
+   ]
   },
   {
    "id": "c142",
@@ -3428,7 +3527,11 @@
    ],
    "summary": "Call 408-321-2381 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Complete the Eligibility Data Card (online form or PDF on the ACCESS page) and fax to 408-238-1015 or mail it. A 30-minute phone interview follows; decision within 21 days. Eligibility line: 408-321-2381.",
+   "refForm": [
+    "ACCESS eligibility data card: https://vta.org/access"
+   ]
   },
   {
    "id": "c150",
@@ -3562,11 +3665,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://mysourcewise.com/programs-services/meals/"
+    "https://mysourcewise.com/programs-services/meals/",
+    "Meals on Wheels interest form: https://mysourcewise.com/meals-on-wheels-form/"
    ],
    "summary": "Call 408-350-3200 and choose option 4 to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Submit the online Meals on Wheels Interest Form, or call 408-350-3200 option 1. A nutrition coordinator does a phone intake, usually within 24–48 hours.",
+   "refForm": [
+    "Meals on Wheels interest form: https://mysourcewise.com/meals-on-wheels-form/"
+   ]
   },
   {
    "id": "c156",
@@ -3633,7 +3741,11 @@
    ],
    "summary": "Call 408-922-9085 to see if you qualify. They offer healthy meals made for your health condition, plus Meals on Wheels for older adults. Who qualifies depends on your diagnosis and health plan, and your care team can send a referral.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-20"
+   "updated": "2026-12-14",
+   "refHow": "SCFHP members: complete the SCFHP Community Supports Meals referral form and send by secure email to CS@scfhp.com or fax 408-874-1985. Review takes up to 5 business days.",
+   "refForm": [
+    "SCFHP meals referral form (PDF): https://res.cloudinary.com/dpmykpsih/image/upload/santa-clara-site-299/media/5ede33c977a94b6397eb08a0ca875d0b/40625-community-supports_meals-referral-form.pdf"
+   ]
   },
   {
    "id": "c159",
@@ -3696,11 +3808,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://scmetro.org/rider-info/paracruz"
+    "https://scmetro.org/rider-info/paracruz",
+    "ADAride online application: https://www.adaride.com"
    ],
    "summary": "Call ADAride at 877-232-7433 (Monday–Friday, 8 to 4) to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Apply online at ADAride with a health care verification form; ADAride 877-232-7433 (M–F 8–4). The 21-day decision starts when both are received.",
+   "refForm": [
+    "ADAride online application: https://www.adaride.com"
+   ]
   },
   {
    "id": "c162",
@@ -3884,11 +4001,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://solanomobility.org"
+    "https://solanomobility.org",
+    "ADA eligibility program: https://solanomobility.org/people-with-disabilities/ada-eligibility-program/"
    ],
    "summary": "Call 800-535-6883 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call the Mobility Call Center at 800-535-6883 (M–F 8–5) for the ADA eligibility process; program details online.",
+   "refForm": [
+    "ADA eligibility program: https://solanomobility.org/people-with-disabilities/ada-eligibility-program/"
+   ]
   },
   {
    "id": "c170",
@@ -4072,11 +4194,16 @@
    "verified": "2026-12-14",
    "flag": null,
    "links": [
-    "https://sctransit.com/paratransit"
+    "https://sctransit.com/paratransit",
+    "Paratransit application (PDF): https://sctransit.com/wp-content/uploads/2026/06/County-wide-Paratransit-Application-English-6-1-2026.pdf"
    ],
    "summary": "Call 707-565-7433 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-12-14"
+   "updated": "2026-12-14",
+   "refHow": "Send the Paratransit Application (PDF) by email to sct-paratransit@sonomacounty.gov, mail or in person. Questions: 707-565-7433. Decision within 21 days.",
+   "refForm": [
+    "Paratransit application (PDF): https://sctransit.com/wp-content/uploads/2026/06/County-wide-Paratransit-Application-English-6-1-2026.pdf"
+   ]
   },
   {
    "id": "c178",
@@ -4220,7 +4347,11 @@
    ],
    "summary": "Call 707-829-5833, ext. 201 (Spanish: ext. 203), to see if you qualify. They deliver free, healthy meals made for your health condition. Who qualifies depends on your diagnosis and health plan, and your care team can send a referral.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-21"
+   "updated": "2026-12-14",
+   "refHow": "Complete the Ceres Medical Referral Form and email clientcareteam@ceresproject.org or fax (HIPAA) 707-324-3828. The care team calls within 48 hours; meals start within 2 weeks if eligible (qualifying diagnoses include heart disease).",
+   "refForm": [
+    "Ceres medical referral form (PDF): https://www.ceresproject.org/s/Ceres-Medical-Referral-Form-Fillable.pdf"
+   ]
   },
   {
    "id": "c184",
@@ -4471,11 +4602,18 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://yubasuttertransit.com/dial-a-ride"
+    "https://yubasuttertransit.com/dial-a-ride",
+    "Disabled certification application (PDF): https://www.yubasuttertransit.com/files/4600dffa3/Disability+Cert+Form+6-1-17_new+branding+01-26.pdf",
+    "ADA eligibility application (PDF): https://www.yubasuttertransit.com/files/8d3f6adc9/ADA+Paratransit+Eligibility+Application+JUN+2015+_updated.pdf"
    ],
    "summary": "Call 530-742-2877 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Seniors 65+ ride with a photo ID. Riders with a disability send the Disabled Certification Application; for ADA priority service send the ADA Paratransit Eligibility Application. Reservations: 530-742-2877.",
+   "refForm": [
+    "Disabled certification application (PDF): https://www.yubasuttertransit.com/files/4600dffa3/Disability+Cert+Form+6-1-17_new+branding+01-26.pdf",
+    "ADA eligibility application (PDF): https://www.yubasuttertransit.com/files/8d3f6adc9/ADA+Paratransit+Eligibility+Application+JUN+2015+_updated.pdf"
+   ]
   },
   {
    "id": "c195",
@@ -4659,11 +4797,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://yolobus.com/paratransit"
+    "https://yolobus.com/paratransit",
+    "Yolobus Special application (PDF): https://yolobus.com/wp-content/uploads/2022/03/YolobusSpecial-Application-2013-EN.pdf"
    ],
    "summary": "Call 530-666-2877 to ask for an application. This is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. The agency has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Send the Yolobus Special application (PDF). Help with the form or booking: 530-666-2877.",
+   "refForm": [
+    "Yolobus Special application (PDF): https://yolobus.com/wp-content/uploads/2022/03/YolobusSpecial-Application-2013-EN.pdf"
+   ]
   },
   {
    "id": "c203",
@@ -5060,7 +5203,11 @@
    ],
    "summary": "Call Meals on Wheels Diablo Region at 925-937-8311 to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Submit the online application (choose 'No – someone else' and add your organization), or call the nutrition team at 925-937-8607. Age 60+, Contra Costa only.",
+   "refForm": [
+    "Online meals application: https://www.mowdiabloregion.org/apply-meals"
+   ]
   },
   {
    "id": "c220",
@@ -5166,7 +5313,9 @@
    ],
    "summary": "Call the Merced County Area Agency on Aging at 209-385-7550 to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call the Area Agency on Aging at 209-385-7550. Referrals accepted from hospitals, family or other services; staff complete an eligibility assessment. No online form.",
+   "refForm": []
   },
   {
    "id": "c225",
@@ -5189,7 +5338,9 @@
    ],
    "summary": "Call Gold Country Senior Services at 530-446-6853 to sign up (Truckee area: 530-550-7600). They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Western Nevada County: call Gold Country Meals on Wheels at 530-446-6853; after a short screening a case manager visits or assesses by phone. No online form.",
+   "refForm": []
   },
   {
    "id": "c226",
@@ -5211,7 +5362,9 @@
    ],
    "summary": "Call Seniors First at 530-889-9500 to sign up (Tahoe area: 530-550-7600). They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call Seniors First at 530-889-9500 to enroll (age 60+, homebound, Placer County). No online form.",
+   "refForm": []
   },
   {
    "id": "c227",
@@ -5229,11 +5382,16 @@
    "verified": "2026-11-22",
    "flag": null,
    "links": [
-    "[San Joaquin County aging services](https://aging.ca.gov/Find_Services_In_My_County/My_County/?cc=SJ)"
+    "[San Joaquin County aging services](https://aging.ca.gov/Find_Services_In_My_County/My_County/?cc=SJ)",
+    "SJ 30A referral form (online, print and fax): https://sjchsa.prod.simpligov.com/prod/portal/ShowWorkFlow/AnonymousEmbed/e44b2ae4-3f41-4eb6-8907-78bfbba9bb87"
    ],
    "summary": "Call San Joaquin County Aging Services at 209-468-1104 to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Fill out the online Adult Services Referral Form (SJ 30A), then print and fax it to 209-932-2663, or call Information & Assistance at 209-468-1104.",
+   "refForm": [
+    "SJ 30A referral form (online, print and fax): https://sjchsa.prod.simpligov.com/prod/portal/ShowWorkFlow/AnonymousEmbed/e44b2ae4-3f41-4eb6-8907-78bfbba9bb87"
+   ]
   },
   {
    "id": "c228",
@@ -5252,11 +5410,18 @@
    "flag": null,
    "links": [
     "[Santa Barbara Meals on Wheels](https://mealsonwheelssb.org)",
-    "[Meals on Wheels Santa Maria Valley](https://mealsonwheelssmv.org)"
+    "[Meals on Wheels Santa Maria Valley](https://mealsonwheelssmv.org)",
+    "Santa Barbara sign-up: https://www.mealsonwheelssb.org/get-meals.html",
+    "Santa Maria Valley contact form: https://mealsonwheelssmv.org/contact/"
    ],
    "summary": "To sign up, call Santa Barbara Meals on Wheels at 805-683-1565, or in the Santa Maria Valley call 805-938-1200. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Santa Barbara/Goleta: use the Sign Up page or call 805-683-1565 (M–F 9–11:30). Santa Maria Valley: use the contact form ('I am interested in receiving meals') or call 805-938-1200.",
+   "refForm": [
+    "Santa Barbara sign-up: https://www.mealsonwheelssb.org/get-meals.html",
+    "Santa Maria Valley contact form: https://mealsonwheelssmv.org/contact/"
+   ]
   },
   {
    "id": "c229",
@@ -5274,11 +5439,16 @@
    "verified": "2026-11-22",
    "flag": null,
    "links": [
-    "[Community Bridges Meals on Wheels](https://communitybridges.org/mealsonwheels/)"
+    "[Community Bridges Meals on Wheels](https://communitybridges.org/mealsonwheels/)",
+    "Online client application: https://communitybridges.org/meals-on-wheels-client-application/"
    ],
    "summary": "Call Community Bridges at 831-464-3180, extension 100, to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Submit the online client application (fill in the Referral Name/Agency section), or call 831-464-3180 ext. 100.",
+   "refForm": [
+    "Online client application: https://communitybridges.org/meals-on-wheels-client-application/"
+   ]
   },
   {
    "id": "c230",
@@ -5296,11 +5466,16 @@
    "verified": "2026-11-22",
    "flag": "Provider website could not be opened to check; number matches county and city resource lists.",
    "links": [
-    "[Meals on Wheels of Solano County](https://www.mealsonwheelssolano.org)"
+    "[Meals on Wheels of Solano County](https://www.mealsonwheelssolano.org)",
+    "Online request meals form: https://www.mealsonwheelssolano.org/request-meals/"
    ],
    "summary": "Call Meals on Wheels of Solano County at 707-425-0638 to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Submit the online Request Meals form and choose 'Referring', or call 707-425-0638.",
+   "refForm": [
+    "Online request meals form: https://www.mealsonwheelssolano.org/request-meals/"
+   ]
   },
   {
    "id": "c231",
@@ -5322,7 +5497,9 @@
    ],
    "summary": "Call the Council on Aging at 707-525-0143 to sign up (Petaluma or Penngrove: 707-765-8488). They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Council on Aging (most of Sonoma County, not Petaluma/Penngrove): call 707-525-0143 ext. 135 for Meals on Wheels intake. No online form.",
+   "refForm": []
   },
   {
    "id": "c232",
@@ -5388,7 +5565,9 @@
    ],
    "summary": "Call Meals on Wheels Yolo County at 530-662-7035 to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-22"
+   "updated": "2026-12-14",
+   "refHow": "Call 530-662-7035 or email welcome@mowyolo.org to request an intake with the Programs Department. No online form.",
+   "refForm": []
   },
   {
    "id": "c235",
@@ -6024,7 +6203,11 @@
     "yes": "With Medi-Cal, your health plan may pay for meals made for heart conditions. Ask your Medi-Cal plan about medically tailored meals, or call Mom's Meals' Medi-Cal team at 888-701-5279. Your care team can also fill out Mom's Meals' online form for you. Mom's Meals delivers ready-to-heat meals to your home, including heart-friendly and lower-salt choices.",
     "unsure": "Your health plan may pay for home-delivered meals. Call the number on your member card and ask if you have a meal benefit. Mom's Meals delivers ready-to-heat meals to your home, including heart-friendly and lower-salt choices. You can also buy meals yourself. Questions? Call Mom's Meals at 877-508-6667 (weekdays, 5 AM to 4 PM Pacific)."
    },
-   "summary": "Your health plan may pay for home-delivered meals. Call the number on your member card and ask if you have a meal benefit. Mom's Meals delivers ready-to-heat meals to your home, including heart-friendly and lower-salt choices. You can also buy meals yourself. Questions? Call Mom's Meals at 877-508-6667 (weekdays, 5 AM to 4 PM Pacific)."
+   "summary": "Your health plan may pay for home-delivered meals. Call the number on your member card and ask if you have a meal benefit. Mom's Meals delivers ready-to-heat meals to your home, including heart-friendly and lower-salt choices. You can also buy meals yourself. Questions? Call Mom's Meals at 877-508-6667 (weekdays, 5 AM to 4 PM Pacific).",
+   "refHow": "Medi-Cal: submit the online Community Supports inquiry form (about 6 minutes) or call 888-701-5279. Medicare Advantage or commercial: patient calls plan member services to ask about a meal benefit.",
+   "refForm": [
+    "Medi-Cal meals inquiry form (members, providers, caregivers): https://inquiry.momsmeals.com/"
+   ]
   }
  ],
  "opening": "Hi @FNAME@,\n\nIt was good speaking with you today. I wanted to send you the {res} we talked about so you have {it} handy whenever you’re ready.\n\n",

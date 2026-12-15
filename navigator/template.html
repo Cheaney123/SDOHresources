@@ -168,6 +168,11 @@ aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);di
 .tag.p-form,.tag.p-self{background:var(--soft)}
 .tag.mc{background:#efc469;color:#1f3433}
 .howto{margin:4px 0 8px;font-size:15px}
+.refbox{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+.refbox b{font-family:Sora,Arial,sans-serif;font-size:14px;color:var(--teal)}
+.refbox p{margin:4px 0;font-size:15px}
+.forms{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.forms a{background:var(--teal);color:#fff;text-decoration:none;border-radius:8px;padding:8px 12px;font-weight:500;font-size:14px;min-height:38px;display:inline-flex;align-items:center}
 details{font-size:14.5px;color:var(--mute)}
 details summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:32px;display:flex;align-items:center}
 details p{margin:4px 0}
@@ -299,11 +304,14 @@ function drawList() {
   const mcU = sel('mc') === 'Unsure';
   $('#list').innerHTML = (shown.map(r => {
     const a = S.acts[r.id] || [];
-    const links = (r.links || []).map(l => { const m = l.match(/^(.*?):\s*(https:\/\/\S+)$/) || [null, l, l]; return `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1] || m[2])}</a>`; }).join('<br>');
+    const parse = l => { const md = l.match(/^\[(.*?)\]\((https:\/\/[^)]+)\)$/); if (md) return [md[1], md[2]]; const m = l.match(/^(.*?):\s*(https:\/\/\S+)$/); return m ? [m[1], m[2]] : [l, l]; };
+    const links = (r.links || []).map(l => { const [lb, u] = parse(l); return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(lb)}</a>`; }).join('<br>');
+    const forms = (r.refForm || []).map(l => { const [lb, u] = parse(l); return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(lb)}</a>`; }).join('');
+    const refbox = (r.refHow || forms) && ['sw','provider','warm','form'].includes(r.ref) ? `<div class="refbox"><b>How to Refer</b>${r.refHow ? `<p>${esc(r.refHow)}</p>` : ''}${forms ? `<div class="forms">${forms}</div>` : ''}</div>` : '';
     return `<div class="card${a.length ? ' done' : ''}">
       <div class="ch"><h4>${esc(r.name)}</h4><button type="button" class="ph" data-copy="${esc(r.phone)}" title="Copy number">${esc(r.phone || '')}</button></div>
       <div class="tags"><span class="tag p-${r.ref}">${PATH[r.ref]}</span><span class="tag">${esc(r.county || 'Statewide')} · ${esc(r.need)}</span>${isMc(r) ? `<span class="tag mc">${mcU ? 'Medi-Cal Only: Confirm Coverage' : 'Medi-Cal'}</span>` : ''}${r.flag ? `<span class="tag mc">Check: ${esc(r.flag)}</span>` : ''}</div>
-      <p class="howto">${esc(r.how || '')}</p>
+      ${refbox || `<p class="howto">${esc(r.how || '')}</p>`}
       <details><summary>Who It's For, Notes and Links</summary>${r.who ? `<p><b>Who:</b> ${esc(r.who)}</p>` : ''}${r.notes ? `<p><b>Notes:</b> ${esc(r.notes)}</p>` : ''}${links ? `<p>${links}</p>` : ''}</details>
       <div class="acts">${ACTS.map(x => `<button type="button" class="chip" data-res="${esc(r.id)}" data-act="${x}" aria-pressed="${a.includes(x)}">${x}</button>`).join('')}</div>
     </div>`;
@@ -399,8 +407,8 @@ function impression(D2) {
 }
 function assessProse() {
   const P = [opener()], D2 = domains();
-  const ctx = [sel('plan') && `${sel('plan')} member`, sel('mc') === 'Yes' && 'has Medi-Cal', sel('live') && lower(sel('live'))].filter(Boolean);
-  if (ctx.length) P.push(`Patient is ${list(ctx).replace(/^(Medicare|MSSP|SutterSelect|Sutter)/, 'a $1')}.`.replace('Patient is lives', 'Patient lives').replace(/, and lives/, ', and lives'));
+  const ctx = [sel('plan') && `is ${/^[AEIOU]/i.test(sel('plan')) ? 'an' : 'a'} ${sel('plan')} member`, sel('mc') === 'Yes' && 'has Medi-Cal', sel('live') && lower(sel('live'))].filter(Boolean);
+  if (ctx.length) P.push(`Patient ${list(ctx)}.`);
   const pr = presentation(); if (pr) P.push(pr);
   if (D2.length) D2.forEach((d, i) => P.push(i === 0 ? `${fill(pick('dverb', ['{W} reports', '{W} describes', '{W} endorses']), {W: Who()})} ${lower(d.t)}, ${d.i}.` : `${pick('dv2' + i, ['Also reports', 'Additionally notes', 'Also identifies'])} ${lower(d.t)}, ${d.i}.`));
   else if ([...many('fin'), ...many('food'), ...many('dig')].some(x => /^No concerns/.test(x))) P.push(pick('none', ['No resource barriers identified at this time.', `${Who()} denies current resource barriers.`, 'No unmet resource needs reported.']));

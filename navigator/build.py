@@ -35,7 +35,7 @@ def ref(r):
     if re.search(r"SW can refer|\bSW calls|or SW\b|family or SW|caregiver or SW|clinician sends|licensed provider \(MD, NP, PA, RN, LCSW", h): return "sw"
     return "self"
 
-KEEP = ["id", "county", "need", "name", "label", "phone", "medi", "who", "how", "notes", "links", "flag", "summary", "summaryByMedi"]
+KEEP = ["id", "county", "need", "name", "label", "phone", "medi", "who", "how", "notes", "links", "flag", "summary", "summaryByMedi", "refHow", "refForm"]
 def slim(r):
     o = {k: r[k] for k in KEEP if r.get(k) not in (None, "", [])}
     o["ref"] = ref(r)
