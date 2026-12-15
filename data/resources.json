@@ -21,7 +21,9 @@
    ],
    "summary": "Call 510-577-1900 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Call Senior Information & Assistance at 510-577-3530 (or 800-510-2020), M–F 8:30–4:30, or 3-way the patient in. I&A staff make direct referrals. No online referral form.",
+   "refForm": []
   },
   {
    "id": "c3",
@@ -459,7 +461,9 @@
    ],
    "summary": "Call 925-229-8434 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-15",
+   "refHow": "Call Information & Assistance at 925-229-8434 (800-510-2020 from a Contra Costa landline). An I&A social worker refers and follows up. No online referral form.",
+   "refForm": []
   },
   {
    "id": "c21",
@@ -1316,11 +1320,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "Find local services for older adults: https://aging.ca.gov/Find_Services_in_My_County"
+    "Find local services for older adults: https://aging.ca.gov/Find_Services_in_My_County",
+    "Online email form (One Door Marin): https://onedoormarin.org/get-started"
    ],
    "summary": "Call 415-473-4636 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-15",
+   "refHow": "Call 415-473-INFO (4636), M–F 9–4, or submit the online email form. Home-delivered meals screening also starts on this line.",
+   "refForm": [
+    "Online email form (One Door Marin): https://onedoormarin.org/get-started"
+   ]
   },
   {
    "id": "c57",
@@ -1539,7 +1548,9 @@
    ],
    "summary": "Call 209-385-7550 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Call the Area Agency on Aging at 209-385-7550. Referrals accepted from hospitals, family or other services. No online form.",
+   "refForm": []
   },
   {
    "id": "c66",
@@ -1731,7 +1742,9 @@
    ],
    "summary": "Call 800-211-4545 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Call the Aging & Disability Resource Connection at 800-211-4545 (AAA4 office: 916-486-1876), or 3-way the patient in. No online referral form found.",
+   "refForm": []
   },
   {
    "id": "c74",
@@ -1924,7 +1937,9 @@
    ],
    "summary": "Call 800-211-4545 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Call the Aging & Disability Resource Connection at 800-211-4545 (AAA4 office: 916-486-1876), or 3-way the patient in. No online referral form found.",
+   "refForm": []
   },
   {
    "id": "c82",
@@ -2117,7 +2132,9 @@
    ],
    "summary": "Call 800-211-4545 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Call the Aging & Disability Resource Connection at 800-211-4545 (AAA4 office: 916-486-1876), or 3-way the patient in. No online referral form found.",
+   "refForm": []
   },
   {
    "id": "c90",
@@ -2813,11 +2830,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "Find local services for older adults: https://aging.ca.gov/Find_Services_in_My_County"
+    "Find local services for older adults: https://aging.ca.gov/Find_Services_in_My_County",
+    "SJ 30A referral form (online, print and fax): https://sjchsa.prod.simpligov.com/prod/portal/ShowWorkFlow/AnonymousEmbed/e44b2ae4-3f41-4eb6-8907-78bfbba9bb87"
    ],
    "summary": "Call 209-468-1104 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Fill out the online Adult Services Referral Form (SJ 30A), then print and fax it to 209-932-2663, or call Information & Assistance at 209-468-1104.",
+   "refForm": [
+    "SJ 30A referral form (online, print and fax): https://sjchsa.prod.simpligov.com/prod/portal/ShowWorkFlow/AnonymousEmbed/e44b2ae4-3f41-4eb6-8907-78bfbba9bb87"
+   ]
   },
   {
    "id": "c120",
@@ -3026,11 +3048,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://smchealth.org/division/divisions/aging-and-disability-services/"
+    "https://smchealth.org/division/divisions/aging-and-disability-services/",
+    "IHSS online referral: https://www.smchealth.org/home-supportive-services"
    ],
    "summary": "Call 800-675-8437 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-15",
+   "refHow": "Call the Aging and Disability Services Hotline, 800-675-8437 or 844-868-0938 (24/7), to refer or consult. IHSS referrals can be submitted online.",
+   "refForm": [
+    "IHSS online referral: https://www.smchealth.org/home-supportive-services"
+   ]
   },
   {
    "id": "c129",
@@ -3223,7 +3250,9 @@
    ],
    "summary": "Call 800-675-8437 to sign up. They deliver healthy meals to your home if shopping or cooking is hard for you.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-21"
+   "updated": "2026-12-15",
+   "refHow": "Call the Aging and Disability Services Hotline, 800-675-8437 or 844-868-0938 (24/7), and ask for home-delivered meals.",
+   "refForm": []
   },
   {
    "id": "c137",
@@ -3478,11 +3507,16 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "https://mysourcewise.com"
+    "https://mysourcewise.com",
+    "Sourcewise get started: https://mysourcewise.com/get-started/"
    ],
    "summary": "Call 408-350-3200 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-15",
+   "refHow": "Call Sourcewise at 408-350-3200, or start online from the Get Started page.",
+   "refForm": [
+    "Sourcewise get started: https://mysourcewise.com/get-started/"
+   ]
   },
   {
    "id": "c148",
@@ -3767,7 +3801,9 @@
    ],
    "summary": "Call 831-688-0400 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-15",
+   "refHow": "Call the Seniors Council at 831-688-0400 or email info@seniorscouncil.org. No online referral form found.",
+   "refForm": []
   },
   {
    "id": "c160",
@@ -4149,11 +4185,18 @@
    "verified": "2026-11-20",
    "flag": null,
    "links": [
-    "Find local services for older adults: https://aging.ca.gov/Find_Services_in_My_County"
+    "Find local services for older adults: https://aging.ca.gov/Find_Services_in_My_County",
+    "Linkages care management application: https://sonomacounty.gov/health-and-human-services/human-services/older-adults-people-with-disabilities/care-management-for-seniors/linkages-care-management",
+    "MSSP application: https://sonomacounty.ca.gov/Human-Services/Adult-and-Aging/Care-Management/Multipurpose-Senior-Services-Program"
    ],
    "summary": "Call 707-565-4636 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-15",
+   "refHow": "Call 707-565-INFO (4636), M–F 8–5, email 565INFO@schsd.org, or chat at socoadrh.org. For care management, submit the online Linkages or MSSP application.",
+   "refForm": [
+    "Linkages care management application: https://sonomacounty.gov/health-and-human-services/human-services/older-adults-people-with-disabilities/care-management-for-seniors/linkages-care-management",
+    "MSSP application: https://sonomacounty.ca.gov/Human-Services/Adult-and-Aging/Care-Management/Multipurpose-Senior-Services-Program"
+   ]
   },
   {
    "id": "c176",
@@ -4561,7 +4604,9 @@
    ],
    "summary": "Call 800-211-4545 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Call the Aging & Disability Resource Connection at 800-211-4545 (AAA4 office: 916-486-1876), or 3-way the patient in. No online referral form found.",
+   "refForm": []
   },
   {
    "id": "c193",
@@ -4756,7 +4801,9 @@
    ],
    "summary": "Call 800-211-4545 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Call the Aging & Disability Resource Connection at 800-211-4545 (AAA4 office: 916-486-1876), or 3-way the patient in. No online referral form found.",
+   "refForm": []
   },
   {
    "id": "c201",
@@ -4949,7 +4996,9 @@
    ],
    "summary": "Call 800-211-4545 and tell them what would be most helpful to you. They can help you find local services like meals delivered to your home, rides, help at home, Medicare counseling, and support for family caregivers.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-20"
+   "updated": "2026-12-15",
+   "refHow": "Call the Aging & Disability Resource Connection at 800-211-4545 (AAA4 office: 916-486-1876), or 3-way the patient in. No online referral form found.",
+   "refForm": []
   },
   {
    "id": "c209",
