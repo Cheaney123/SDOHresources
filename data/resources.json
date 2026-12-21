@@ -3761,7 +3761,7 @@
    "label": "Medically tailored meals & Meals on Wheels – Loaves & Fishes Family Kitchen",
    "name": "Loaves & Fishes Family Kitchen",
    "phone": "408-922-9085",
-   "medi": "Varies",
+   "medi": "Yes – SCFHP Medi-Cal and DualConnect members only (no Medi-Cal: use Sourcewise Meals on Wheels)",
    "who": "MTM and groceries: Santa Clara Family Health Plan Medi-Cal and DualConnect members; Meals on Wheels: homebound older adults",
    "how": "SCFHP members: provider sends SCFHP Community Supports meals referral (CS@scfhp.com). Eligibility and referral pathway vary by county, diagnosis and health plan.",
    "web": "loavesfishes.org",
@@ -3775,7 +3775,7 @@
    ],
    "summary": "Call 408-922-9085 to see if you qualify. They offer healthy meals made for your health condition, plus Meals on Wheels for older adults. Who qualifies depends on your diagnosis and health plan, and your care team can send a referral.",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-12-14",
+   "updated": "2026-12-21",
    "refHow": "SCFHP members: complete the SCFHP Community Supports Meals referral form and send by secure email to CS@scfhp.com or fax 408-874-1985. Review takes up to 5 business days.",
    "refForm": [
     "SCFHP meals referral form (PDF): https://res.cloudinary.com/dpmykpsih/image/upload/santa-clara-site-299/media/5ede33c977a94b6397eb08a0ca875d0b/40625-community-supports_meals-referral-form.pdf"
