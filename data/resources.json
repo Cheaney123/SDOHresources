@@ -6257,7 +6257,8 @@
    "refHow": "Medi-Cal: submit the online Community Supports inquiry form (about 6 minutes) or call 888-701-5279. Medicare Advantage or commercial: patient calls plan member services to ask about a meal benefit.",
    "refForm": [
     "Medi-Cal meals inquiry form (members, providers, caregivers): https://inquiry.momsmeals.com/"
-   ]
+   ],
+   "universalIfMc": true
   }
  ],
  "opening": "Hi @FNAME@,\n\nIt was good speaking with you today. I wanted to send you the {res} we talked about so you have {it} handy whenever you’re ready.\n\n",

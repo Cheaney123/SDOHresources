@@ -275,19 +275,20 @@ function phHtml(p){if(!/:/.test(p)&&/;\s/.test(p))return `<span class="ph long">
 function card(r){
   const on=picked.includes(r.id);
   const det=[["Who it's for",r.who],["How to refer",r.how],["Notes",r.notes],["Medi-Cal",r.medi],["Website",r.web?`<a href="${/^https?:/.test(r.web)?esc(r.web):'https://'+esc(r.web)}" target="_blank" rel="noopener">${esc(r.web.replace(/^https?:\/\//,''))}</a>`:null,1],["Links to send",r.links&&r.links.length?r.links.map(linkHtml).join('<br>'):null,1],["Suggested Z-code(s)",r.zcodes&&!/^N\/A/.test(r.zcodes)?r.zcodes:null],["Source",r.source||null],["Verification note",r.flag||null],["Last updated",r.updated||null]].filter(x=>x[1]);
-  return `<article class="card${on?' on':''}"><input class="ck" type="checkbox" id="k_${r.id}" data-id="${r.id}" ${on?'checked':''}><h3><label for="k_${r.id}">${esc(r.name)}</label></h3>${subLabel(r)?`<div class="lab">${esc(subLabel(r))}</div>`:''}${r.action?`<div class="act"><b>Staff Step:</b> ${esc(r.action)}</div>`:''}<div class="facts">${r.phone&&!/internal/i.test(r.phone)?phHtml(r.phone):''}<span class="pill">${esc(needLabel(r.need))}</span>${r.universal?'<span class="pill uni">Statewide · Many Patients Qualify</span>':''}${isMc(r)?`<span class="pill mc">${MC==='unsure'?'Medi-Cal Only · Confirm Coverage':'Medi-Cal Only'}</span>`:''}</div><details><summary>Details</summary><dl>${det.map(([k,v,raw])=>`<dt>${k}</dt><dd>${raw?v:esc(v)}</dd>`).join('')}</dl></details></article>`;
+  return `<article class="card${on?' on':''}"><input class="ck" type="checkbox" id="k_${r.id}" data-id="${r.id}" ${on?'checked':''}><h3><label for="k_${r.id}">${esc(r.name)}</label></h3>${subLabel(r)?`<div class="lab">${esc(subLabel(r))}</div>`:''}${r.action?`<div class="act"><b>Staff Step:</b> ${esc(r.action)}</div>`:''}<div class="facts">${r.phone&&!/internal/i.test(r.phone)?phHtml(r.phone):''}<span class="pill">${esc(needLabel(r.need))}</span>${r.universal?'<span class="pill uni">Statewide · Many Patients Qualify</span>':(r.universalIfMc&&MC==='yes')?'<span class="pill uni">Recommended With Medi-Cal</span>':''}${isMc(r)?`<span class="pill mc">${MC==='unsure'?'Medi-Cal Only · Confirm Coverage':'Medi-Cal Only'}</span>`:''}</div><details><summary>Details</summary><dl>${det.map(([k,v,raw])=>`<dt>${k}</dt><dd>${raw?v:esc(v)}</dd>`).join('')}</dl></details></article>`;
 }
 function query(){
   const c=$('#county').value,needs=NEEDSEL.slice(),q=$('#q').value.trim().toLowerCase(),mc=document.querySelector('input[name=mc]:checked').value,noMc=mc==='no',showS=$('#showState').checked;
   MC=mc;
   const cr=c?D.county.filter(r=>r.county===c&&(!needs.length||needs.includes(r.need))&&matchQ(r,q)&&!(noMc&&isMc(r))):[];
   // Universal resources (CalFresh): many patients qualify, so they lead their need in every county
-  const uni=c?D.state.filter(r=>r.universal&&(!needs.length||needs.includes(r.need))&&matchQ(r,q)&&!(noMc&&isMc(r))):[];
+  const isU=r=>r.universal||(r.universalIfMc&&mc==='yes');
+  const uni=c?D.state.filter(r=>isU(r)&&(!needs.length||needs.includes(r.need))&&matchQ(r,q)&&!(noMc&&isMc(r))):[];
   cr.push(...uni);
   const has211=cr.some(r=>/2-1-1/.test(r.label));
   const st=showS?D.state.filter(r=>{
     if(r.ql==='NOCOUNTY'&&c)return false;
-    if(r.universal&&c)return false;
+    if(c&&(r.universal||(r.universalIfMc&&mc==='yes')))return false;
     if(has211&&/^211/.test(r.label))return false;
     if(noMc&&isMc(r))return false;
     if(!matchQ(r,q))return false;
@@ -302,7 +303,8 @@ function query(){
   const it=D.state.filter(r=>r.internal&&matchQ(r,q)&&(!needs.length||needs.some(n=>stateNeeds(r).includes(n)||r.need===n)));
   return {c,needs,q,mc,cr,st:st.filter(r=>!r.internal),it,showS};
 }
-const byU=(a,b)=>(b.universal?1:0)-(a.universal?1:0)||a.name.localeCompare(b.name);
+const uRank=r=>r.universal?2:(r.universalIfMc&&MC==='yes')?1:0;
+const byU=(a,b)=>uRank(b)-uRank(a)||a.name.localeCompare(b.name);
 function render(){
   const {c,needs,q,mc,cr,st,it,showS}=query();
   $('#mcnote').textContent={yes:'Showing all resources. Medi-Cal-only resources are marked.',no:'Medi-Cal-only resources are hidden. If the patient might qualify, consider HICAP or Medi-Cal / Medicare Savings Programs (statewide).',unsure:'Showing all resources. Confirm coverage before sending anything marked Medi-Cal only; HICAP (800-434-0222) can screen.'}[mc];
