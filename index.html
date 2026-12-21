@@ -235,9 +235,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <div class="cwarn" id="cwarn" role="alert" hidden></div>
         <div class="paperwrap"><div id="out" class="paper" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message preview" spellcheck="true" data-ph="Tick one or more resources to build the message."></div></div>
         <div class="lfoot">
-          <p class="hint" style="margin:0">Edit the preview if needed. Changing the selection rebuilds it.</p>
+          <p class="hint" style="margin:0">Edit the preview if needed. Changing the selection rebuilds it. If the pasted message runs together in MHO, use Copy Plain Text.</p>
           <div class="row">
             <button class="btn" id="copy" type="button">Copy Message</button>
+            <button class="btn ghost" id="copyPlain" type="button">Copy Plain Text</button>
             <button class="btn ghost" id="clear" type="button">Clear</button>
             <span class="status" id="copied" aria-live="polite"></span>
           </div>
@@ -354,18 +355,20 @@ function build(){
   const acts=rs.filter(r=>r.action);$('#acts').hidden=!acts.length;$('#acts').innerHTML=acts.map(r=>`<p><b>Staff Step:</b> ${esc(r.action)}</p>`).join('')+(acts.length&&/_{3}-_{3}-_{4}/.test($('#out').textContent)?'<p>Fill in the callback number (highlighted) before copying.</p>':'');
   $('#copied').textContent='';
 }
-async function copy(){
+async function copy(plain){
   const el=$('#out');if(!el.textContent.trim()){$('#copied').textContent='Select a resource first.';return}
   if(/_{3}-_{3}-_{4}/.test(el.textContent)){$('#copied').textContent='Fill in the callback number (highlighted) first.';return}
   // MHO drops paragraph spacing on paste, so the copied HTML uses explicit blank lines between paragraphs
   const ps=[...el.querySelectorAll('p')].filter(p=>p.textContent.trim());
-  const html=ps.length?`<div>${ps.map(p=>p.innerHTML).join('<br><br>')}</div>`:el.innerHTML;
+  // Empty paragraphs with a non-breaking space survive editors that strip margins and collapse <br>
+  const html=ps.length?ps.map(p=>`<p>${p.innerHTML}</p>`).join('<p>&nbsp;</p>'):el.innerHTML;
   // Plain-text copy keeps the web address after a named link, in case the paste drops hyperlinks
   const cl=el.cloneNode(true);cl.querySelectorAll('a[data-named]').forEach(a=>{a.textContent=`${a.textContent} (${a.getAttribute('href')})`});
   document.body.appendChild(cl);cl.style.cssText='position:absolute;left:-9999px';
   const text=[...cl.querySelectorAll('p')].map(p=>p.innerText.replace(/• /g,'- ')).join('\n\n')||cl.innerText;cl.remove();
   try{
-    if(window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})])}
+    if(plain===true)await navigator.clipboard.writeText(text);
+    else if(window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})])}
     else await navigator.clipboard.writeText(text);
     $('#copied').textContent='Copied. Paste into MHO.'
   }catch(e){
@@ -398,7 +401,8 @@ $('#county').addEventListener('change',()=>{store.set('syncCounty',$('#county').
 $('#cwarn').addEventListener('click',e=>{const b=e.target.closest('[data-cw]');if(!b)return;const ids=($('#cwarn').dataset.ids||'').split(',').filter(Boolean);
   if(b.dataset.cw==='rm')picked=picked.filter(x=>!ids.includes(x));else ids.forEach(i=>keepOther.add(i));build();render()});
 ['#q','#showState'].forEach(s=>$(s).addEventListener('input',render));
-$('#copy').addEventListener('click',copy);
+$('#copy').addEventListener('click',()=>copy(false));
+$('#copyPlain').addEventListener('click',()=>copy(true));
 $('#clear').addEventListener('click',()=>{picked=[];keepOther.clear();build();render()});
 // Clear and Jump to Top: reset everything for the next patient and return to step 1
 document.addEventListener('click',e=>{if(!e.target.closest('[data-top]'))return;
