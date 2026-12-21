@@ -5915,7 +5915,8 @@
    "verified": "2026-11-20",
    "source": "CDSS CalFresh and SSI & CalFresh pages",
    "zcodes": "Z59.41 Food insecurity; Z59.48 Other specified lack of adequate food",
-   "updated": "2026-11-20"
+   "updated": "2026-11-20",
+   "universal": true
   },
   {
    "id": "s18",

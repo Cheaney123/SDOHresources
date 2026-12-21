@@ -41,12 +41,14 @@ async () => {
     const shown = document.querySelectorAll('#results .card').length;
     if (shown !== q.cr.length + q.st.length + q.it.length) errs.push(`card count ${c}|${nd}|${m}`);
     for (const r of q.cr) {
-      if (r.county !== c) errs.push(`wrong county ${r.id} in ${c}`);
+      if (r.county !== c && !r.universal) errs.push(`wrong county ${r.id} in ${c}`);
       if (nd.length && !nd.includes(r.need)) errs.push(`wrong need ${r.id} for ${nd}`);
       if (m === 'no' && isMc(r)) errs.push(`Medi-Cal-only shown with No: ${r.id}`);
     }
     if (c && nd.length) for (const want of nd) {
-      const expect = D.county.filter(r => r.county === c && r.need === want && !(m === 'no' && isMc(r))).length;
+      const expect = [...D.county.filter(r => r.county === c), ...D.state.filter(r => r.universal)].filter(r => r.need === want && !(m === 'no' && isMc(r))).length;
+      if (want === 'Food' && !q.cr.some(r => r.universal)) errs.push(`CalFresh missing from ${c} Food`);
+      if (q.st.some(r => r.universal)) errs.push(`universal duplicated in statewide ${c}`);
       const got = q.cr.filter(r => r.need === want).length;
       if (expect !== got) errs.push(`missing results ${c}|${want}|${m}: ${got} of ${expect}`);
     }
