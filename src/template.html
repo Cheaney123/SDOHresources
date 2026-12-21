@@ -357,7 +357,9 @@ function build(){
 async function copy(){
   const el=$('#out');if(!el.textContent.trim()){$('#copied').textContent='Select a resource first.';return}
   if(/_{3}-_{3}-_{4}/.test(el.textContent)){$('#copied').textContent='Fill in the callback number (highlighted) first.';return}
-  const html=el.innerHTML;
+  // MHO drops paragraph spacing on paste, so the copied HTML uses explicit blank lines between paragraphs
+  const ps=[...el.querySelectorAll('p')].filter(p=>p.textContent.trim());
+  const html=ps.length?`<div>${ps.map(p=>p.innerHTML).join('<br><br>')}</div>`:el.innerHTML;
   // Plain-text copy keeps the web address after a named link, in case the paste drops hyperlinks
   const cl=el.cloneNode(true);cl.querySelectorAll('a[data-named]').forEach(a=>{a.textContent=`${a.textContent} (${a.getAttribute('href')})`});
   document.body.appendChild(cl);cl.style.cssText='position:absolute;left:-9999px';
