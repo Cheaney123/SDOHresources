@@ -235,10 +235,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <div class="cwarn" id="cwarn" role="alert" hidden></div>
         <div class="paperwrap"><div id="out" class="paper" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message preview" spellcheck="true" data-ph="Tick one or more resources to build the message."></div></div>
         <div class="lfoot">
-          <p class="hint" style="margin:0">Edit the preview if needed. Changing the selection rebuilds it. If the pasted message runs together in MHO, use Copy Plain Text.</p>
+          <p class="hint" style="margin:0">Edit the preview if needed. Changing the selection rebuilds it. Pasting into Epic? Use Copy for Epic.</p>
           <div class="row">
             <button class="btn" id="copy" type="button">Copy Message</button>
-            <button class="btn ghost" id="copyPlain" type="button">Copy Plain Text</button>
+            <button class="btn ghost" id="copyPlain" type="button">Copy for Epic</button>
             <button class="btn ghost" id="clear" type="button">Clear</button>
             <span class="status" id="copied" aria-live="polite"></span>
           </div>
@@ -365,7 +365,8 @@ async function copy(plain){
   // Plain-text copy keeps the web address after a named link, in case the paste drops hyperlinks
   const cl=el.cloneNode(true);cl.querySelectorAll('a[data-named]').forEach(a=>{a.textContent=`${a.textContent} (${a.getAttribute('href')})`});
   document.body.appendChild(cl);cl.style.cssText='position:absolute;left:-9999px';
-  const text=[...cl.querySelectorAll('p')].map(p=>p.innerText.replace(/• /g,'- ')).join('\n\n')||cl.innerText;cl.remove();
+  // Windows line endings (CRLF): Epic (Windows/Citrix) collapses bare \n line breaks into one lump
+  const text=([...cl.querySelectorAll('p')].map(p=>p.innerText.replace(/• /g,'- ').trim()).filter(Boolean).join('\n\n')||cl.innerText).replace(/\r?\n/g,'\r\n');cl.remove();
   try{
     if(plain===true)await navigator.clipboard.writeText(text);
     else if(window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})])}
