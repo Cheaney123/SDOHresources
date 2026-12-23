@@ -5719,20 +5719,20 @@
    "need": "Transportation",
    "label": "Paratransit / dial-a-ride – MST RIDES",
    "name": "MST RIDES (Monterey-Salinas Transit)",
-   "phone": "888-678-2871 (MST Mobility; eligibility questions 831-241-9028)",
+   "phone": "1-888-MST-BUS1 (1-888-678-2871), Mon–Fri 8–5",
    "medi": "No",
    "who": "Disability or health condition that prevents using the fixed-route bus; any insurance",
    "how": "Check MA plan transportation benefit first. Patient (or SW on 3-way) calls MST Mobility to request the RIDES application; a medical provider completes a form and the patient has an interview with MST's eligibility specialist. MST has up to 21 days after a complete application, so start before cardiac rehab begins.",
    "web": "mst.org",
-   "notes": "MST Mobility also runs travel training, taxi vouchers and the TRIP mileage reimbursement program. TTY 831-393-8111. Email mobility@mst.org.",
-   "source": "MST Mobility RIDES application and Mobility Advisory Committee documents (mst.org); CSUMB accessibility page",
-   "flag": "The eligibility line (831-241-9028) comes from an MST application packet without a date. If it doesn't connect, use 888-678-2871.",
+   "notes": "MST Mobility also runs travel training, taxi vouchers and the TRIP mileage reimbursement program. TDD 831-393-8111. Email mobility@mst.org.",
+   "source": "MST Mobility RIDES application and Mobility Advisory Committee documents (mst.org); CSUMB accessibility page; confirmed by Catherine Heaney 2026-12-23",
+   "flag": null,
    "links": [
     "https://mst.org"
    ],
-   "summary": "Call MST at 888-678-2871 to ask for a RIDES application. RIDES is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. Your doctor fills out part of the form, and MST has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
+   "summary": "Call MST at 1-888-MST-BUS1 (1-888-678-2871), Monday to Friday, 8 to 5, to ask for a RIDES application. RIDES is a shared-ride van for people who have trouble using the regular bus because of a health condition or disability. Your doctor fills out part of the form, and MST has up to 21 days to decide, so apply early. If you have an appointment before then, call the number on your health plan card to ask about rides.",
    "zcodes": "Z59.82 Transportation insecurity",
-   "refHow": "Call MST Mobility at 888-678-2871 or email mobility@mst.org to request the RIDES application; the patient's medical provider completes the professional verification and MST schedules an eligibility interview.",
+   "refHow": "Call MST at 1-888-MST-BUS1 (1-888-678-2871), Mon–Fri 8–5, or email mobility@mst.org to request the RIDES application; the patient's medical provider completes the professional verification and MST schedules an eligibility interview.",
    "refForm": [],
    "verified": "2026-12-23",
    "updated": "2026-12-23"
@@ -5852,8 +5852,8 @@
    "how": "Alliance members: schedule with Call the Car at least 7 business days ahead. Wheelchair or litter van (NEMT): call the Alliance at 800-700-3874; needs a provider-signed PCS form. Medicare-only patients: check MA plan transportation benefit instead.",
    "web": "thealliance.health/for-members/get-care/transportation-services",
    "notes": "Central California Alliance for Health is Monterey's Medi-Cal plan.",
-   "source": "Central California Alliance for Health – Living Healthy (transportation); DHCS ACWDL 23-32E; DHCS Transportation Services",
-   "flag": "The Call the Car number is from an Alliance member newsletter (June 2024).",
+   "source": "Central California Alliance for Health – Living Healthy (transportation); DHCS ACWDL 23-32E; DHCS Transportation Services; Call the Car number confirmed by Catherine Heaney 2026-12-23",
+   "flag": null,
    "links": [
     "Alliance transportation: https://thealliance.health/for-members/get-care/transportation-services",
     "Medi-Cal rides: https://www.dhcs.ca.gov/services/medi-cal-resources/transportation-services/"
