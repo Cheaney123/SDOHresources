@@ -6352,16 +6352,17 @@
    "name": "Eldercare Locator",
    "phone": "800-677-1116",
    "medi": "No",
-   "who": "Older adults or families outside California; long-distance caregivers",
+   "who": "Older adults and families anywhere in the US; especially helpful when a family member lives in another state, and for long-distance caregivers",
    "how": "Finds the Area Agency on Aging in any US county.",
-   "flag": "Not yet re-confirmed with the agency.",
    "ql": "Aging & caregiver info (AAA)",
    "links": [
     "https://eldercare.acl.gov"
    ],
-   "summary": "Call 800-677-1116 to find senior services for older adults or family members who live outside California.",
+   "summary": "Call 800-677-1116 to find senior services anywhere in the U.S. This is especially helpful if a parent or family member lives in another state.",
    "zcodes": "Z74.2 Need for assistance at home and no other household member able to render care; Z60.2 Problems related to living alone",
-   "updated": "2026-11-22"
+   "updated": "2026-12-29",
+   "source": "eldercare.acl.gov (1-800-677-1116, call or text), checked 2026-12-29",
+   "verified": "2026-12-29"
   },
   {
    "id": "s30",
