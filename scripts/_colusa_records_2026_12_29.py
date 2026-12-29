@@ -9,7 +9,7 @@ COL = [
   links=["Colusa County food resources (PDF): https://www.countyofcolusaca.gov/DocumentCenter/View/19746/Colusa-County-Food-Resources","Apply for CalFresh online (BenefitsCal): https://benefitscal.com"],
   source="County of Colusa Public Assistance page (530-458-0250); county Food Resources list (10/27/2025); Partnership Colusa Food Resources (CalFresh 530-458-0250)"),
  dict(need="Food", name="Colusa County Senior Nutrition (Homebound Meals)", phone="530-458-0380", medi="No",
-  summary="Call 530-458-0380 to ask about lunchtime meals delivered to your home if you are 60 or older and have trouble getting out, for example while recovering from an injury or illness. Public health staff will visit your home first to see if you qualify. A small donation is suggested but not required.",
+  summary="Call 530-458-0380 to ask about lunchtime meals delivered to your home if you are 60 or older and have trouble getting out, for example while recovering from an injury or illness. Someone from Colusa County Public Health will visit your home first to see if you qualify. A small donation is suggested but not required.",
   links=["Colusa County Senior Nutrition: https://www.countyofcolusaca.gov/286/Senior-Nutrition"],
   source="County of Colusa Senior Nutrition page and program flyer (homebound meals 530-458-0380; home visit required)"),
  dict(need="Transportation", name="Colusa County Transit Dial-A-Ride", phone="530-458-0287", medi="No",
